@@ -19,6 +19,7 @@
 <style>
 :root{color-scheme:dark;--navy:#121c36;--card:#1c2a4a;--ivory:#f5f0e4;--mute:#b4bdd2;--gold:#d0a95f;--line:rgba(208,169,95,.28);--pad:clamp(18px,3.4vw,64px);--ease:cubic-bezier(.76,0,.18,1);--serif:"EB Garamond",Garamond,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(44px + 2*clamp(14px,2.2vh,26px) - 1px)}
 body{margin:0;background:var(--navy);color:var(--ivory);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 h1,p{margin:0}
@@ -52,7 +53,6 @@ h1 b{display:block;font-weight:inherit}
 .role{font-size:clamp(18px,1.5vw,26px);line-height:1.35;font-weight:600;max-width:24ch;text-wrap:balance;margin-top:6px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.4vh,26px)}
 .cta a,.cta button,.send>*{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--gold);transition:background .2s,color .2s}
-.cta[hidden]{display:none}
 .cta .main,.send .main{background:var(--gold);color:#141d35}.cta .main:hover,.send .main:hover{background:#e6c485}
 .cta button:not(.main):hover,.send>:not(.main):hover{background:rgba(208,169,95,.16)}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(8px,1.3vh,14px) 18px;align-items:center;margin:clamp(16px,2.8vh,32px) 0 0;font-size:15px}
@@ -61,7 +61,7 @@ h1 b{display:block;font-weight:inherit}
 .facts li{padding:5px 13px;border-radius:99px;border:1px solid rgba(208,169,95,.5);background:rgba(208,169,95,.12);font-size:14px;white-space:nowrap}
 
 /* clip stage: as large as the window allows, running off the right edge */
-.stage{--w:min(64vw,calc((100vh - 226px)*1.73));--w:min(64vw,calc((100svh - 226px)*1.73));width:var(--w);aspect-ratio:1.73;position:relative;perspective:1400px}
+.stage{--w:min(64vw,calc((100vh - 330px)*1.73));--w:min(64vw,calc((100svh - 330px)*1.73));width:var(--w);aspect-ratio:1.73;position:relative;perspective:1400px}
 .screen{position:absolute;inset:0;overflow:hidden;background:#0a1020;border-radius:6px 0 0 6px;box-shadow:0 40px 90px -20px rgba(4,8,20,.8);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transform-origin:100% 50%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .screen video.on,.screen video.was{visibility:visible}
@@ -70,8 +70,12 @@ h1 b{display:block;font-weight:inherit}
 
 /* project selector */
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:clamp(16px,2.4vw,44px);align-items:start;padding:clamp(14px,2.6vh,28px) var(--pad) max(clamp(16px,2.8vh,30px),env(safe-area-inset-bottom))}
-.pick{text-align:left;position:relative;padding-top:16px;opacity:.68;transition:opacity .3s}
-.pick:hover,.pick.on{opacity:1}
+.pick{position:relative;padding-top:16px}
+.pick button{display:block;width:100%;text-align:left;opacity:.68;transition:opacity .3s}
+.pick:hover button,.pick.on button{opacity:1}
+.pick a{display:inline-flex;align-items:center;min-height:34px;padding:0 15px;margin-top:10px;border-radius:99px;border:1px solid rgba(208,169,95,.6);background:rgba(208,169,95,.12);font-size:14px;font-weight:500;text-decoration:none;position:relative;transition:background .2s,color .2s}
+.pick a::after{content:"";position:absolute;inset:-5px 0}
+.pick a:hover{background:var(--gold);color:#141d35}
 .pick::before,.pick i{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:rgba(245,240,228,.22)}
 .pick i{background:var(--gold);transform:scaleX(var(--p,0));transform-origin:0 50%}
 .pick strong{display:block;font:500 clamp(21px,1.75vw,30px)/1.15 var(--serif)}
@@ -80,6 +84,24 @@ h1 b{display:block;font-weight:inherit}
 .tools button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
 .tools button:hover{background:var(--gold);color:#141d35}
 .tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* big projects: three slanted slabs, the gold behind them shows through as the cuts */
+#work{padding:clamp(48px,9vh,104px) 0 clamp(56px,11vh,120px);scroll-margin-top:-5.5vh}
+h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/1 var(--serif);letter-spacing:-.03em;margin:0 0 clamp(20px,3.6vh,44px);padding:0 var(--pad)}
+.slabs{--h:clamp(360px,63vh,860px);--s:calc(var(--h)*.36);--cut:6px;display:flex;height:var(--h);background:var(--gold);overflow:hidden}
+.slabs article{position:relative;flex:1 1 0;overflow:hidden;background:var(--card);clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.slabs article+article{margin-left:calc(var(--cut) - var(--s))}
+.slabs article:first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.slabs article:last-child{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+.slabs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.slabs article::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,28,54,.96) 4%,rgba(18,28,54,.62) 30%,rgba(18,28,54,0) 62%)}
+.slabs article>div{position:absolute;z-index:1;left:calc(var(--s)*.2 + clamp(16px,1.6vw,30px));right:calc(var(--s) + 8px);bottom:clamp(22px,4vh,42px)}
+.slabs article:first-child>div{left:var(--pad)}.slabs article:last-child>div{right:var(--pad)}
+h3{font:500 clamp(28px,min(2.9vw,6vh),58px)/1.02 var(--serif);letter-spacing:-.015em;margin:12px 0 0;text-wrap:balance}
+#robot-arm h3{white-space:nowrap}
+.slabs em{display:inline-block;font:500 14px/1 Inter,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--gold);background:rgba(18,28,54,.72)}
+.slabs em.done{background:var(--gold);color:#141d35;font-weight:600}
+@media(hover:hover){.slabs article:hover{flex-grow:1.28}.slabs article:hover img{transform:scale(1.05)}}
 
 /* closing call */
 .last{display:block;width:100%;background:var(--gold);color:#141d35;text-align:left;padding:clamp(56px,13vh,150px) var(--pad) calc(clamp(56px,13vh,150px) + env(safe-area-inset-bottom));position:relative;overflow:hidden}
@@ -139,8 +161,18 @@ h1{white-space:nowrap}
 .tools{grid-column:1/-1;padding-top:0}
 .hero::before{background:linear-gradient(0deg,#121c36 8%,rgba(18,28,54,.5) 60%,rgba(18,28,54,.8))}
 }
+@media(max-height:760px) and (min-width:901px) and (min-aspect-ratio:1/1){.pick a{position:absolute;right:0;top:16px;margin:0}.pick button{padding-right:100px}.stage{--w:min(64vw,calc((100svh - 226px)*1.73))}}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+.slabs{--h:clamp(270px,74vw,560px);--s:13vw;--cut:5px;display:block;height:auto}
+.slabs article,.slabs article:first-child,.slabs article:last-child{height:var(--h);clip-path:polygon(0 var(--s),100% 0,100% calc(100% - var(--s)),0 100%)}
+.slabs article:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
+.slabs article:last-child{clip-path:polygon(0 var(--s),100% 0,100% 100%,0 100%)}
+.slabs article+article{margin:calc(var(--cut) - var(--s)) 0 0}
+.slabs article>div,.slabs article:first-child>div,.slabs article:last-child>div{left:var(--pad);right:20vw;bottom:calc(var(--s)*.42 + 10px)}
+h3{font-size:clamp(30px,8.4vw,60px)}
+}
 @media(max-width:560px){.facts{column-gap:14px;font-size:14px}.facts ul{gap:5px}.facts li{padding:4px 9px;font-size:13px}.pick span{font-size:13px;line-height:1.35}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.open{display:none}.screen{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.open{display:none}.screen{transform:none}}
 </style>
 <script>try{if(sessionStorage.seen)document.documentElement.className='seen';sessionStorage.seen=1}catch(e){}</script>
 </head>
@@ -164,8 +196,7 @@ h1{white-space:nowrap}
       <h1 aria-label="Alex Tugui"><span><b>Alex</b></span><span><b>Tugui</b></span></h1>
       <p class="year">2nd year electrical engineering student</p>
       <p class="role">Let's build great things together.</p>
-      <!-- shows itself once a section with id="work" exists -->
-      <div class="cta" id="see" hidden><a class="main" href="#work">See my work</a></div>
+      <div class="cta"><a class="main" href="#work">See my work</a></div>
       <dl class="facts">
         <dt>Based in</dt><dd>Windsor, Ontario</dd>
         <dt>Open to</dt><dd><ul><li>Co-op / internships</li><li>Freelancing</li><li>Work</li></ul></dd>
@@ -182,9 +213,9 @@ h1{white-space:nowrap}
   </main>
 
   <div class="picks" role="group" aria-label="Choose a project clip">
-    <button class="pick" type="button"><i></i><strong>Cycloidal drive</strong><span>3D printed gearbox for a robot arm</span></button>
-    <button class="pick" type="button"><i></i><strong>Rabbit Season</strong><span>Roblox game, in development</span></button>
-    <button class="pick" type="button"><i></i><strong>Autonomous robot</strong><span>Follows a line on its own</span></button>
+    <div class="pick"><i></i><button type="button"><strong>Cycloidal drive</strong><span>3D printed gearbox for a robot arm</span></button><a href="#work" aria-label="See more about Cycloidal drive">See more</a></div>
+    <div class="pick"><i></i><button type="button"><strong>Rabbit Season</strong><span>Roblox game, in development</span></button><a href="#work" aria-label="See more about Rabbit Season">See more</a></div>
+    <div class="pick"><i></i><button type="button"><strong>Autonomous robot</strong><span>Follows a line on its own</span></button><a href="#work" aria-label="See more about Autonomous robot">See more</a></div>
     <div class="tools">
       <button id="play" type="button" aria-label="Pause clips"></button>
       <button id="full" type="button" aria-label="Watch this clip full screen"><svg viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button>
@@ -192,7 +223,15 @@ h1{white-space:nowrap}
   </div>
 </div>
 
-<!-- new sections go here, between the starter screen and the closing call -->
+<!-- PROJECTS. To change a picture, replace clips/project-1.jpg, project-2.jpg or project-3.jpg -->
+<section id="work" aria-labelledby="workT">
+  <h2 id="workT">My big projects</h2>
+  <div class="slabs">
+    <article id="rabbit-season"><img src="clips/project-1.jpg?v=1" alt="" style="object-position:52% 50%"><div><em>In progress</em><h3>Rabbit Season</h3></div></article>
+    <article id="robot-arm"><img src="clips/project-2.jpg?v=1" alt="" style="object-position:50% 45%"><div><em>In progress</em><h3>6DOF robot arm</h3></div></article>
+    <article id="autonomous-robot"><img src="clips/project-3.jpg?v=1" alt="" style="object-position:70% 40%"><div><em class="done">Completed</em><h3>Autonomous ping pong launcher</h3></div></article>
+  </div>
+</section>
 
 <button class="last" type="button" data-ask="coop">
   <span>Work with me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M14 4l8 8-8 8"/></svg></span>
@@ -241,7 +280,7 @@ function show(i){
   vs.forEach(x=>{x.classList.remove('on','was');if(x!==v)x.pause()});
   if(old)old.classList.add('was');
   v.classList.add('on');v.currentTime=0;
-  picks.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i);b.style.setProperty('--p',0)});
+  picks.forEach((b,k)=>{b.classList.toggle('on',k===i);b.querySelector('button').setAttribute('aria-pressed',k===i);b.style.setProperty('--p',0)});
   if(!paused)run(v);
   pulseAt=performance.now();
   if(old&&!calm&&v.animate){
@@ -251,7 +290,7 @@ function show(i){
   }
 }
 vs.forEach((v,k)=>v.addEventListener('ended',()=>{if(k===cur&&!paused)show(cur+1)}));
-picks.forEach((b,k)=>b.addEventListener('click',()=>{if(k===cur){vs[k].currentTime=0;if(!paused)run(vs[k])}else show(k)}));
+picks.forEach((b,k)=>b.querySelector('button').addEventListener('click',()=>{if(k===cur){vs[k].currentTime=0;if(!paused)run(vs[k])}else show(k)}));
 playB.addEventListener('click',()=>{paused=!paused;icon();paused?vs[cur].pause():run(vs[cur])});
 $('#full').addEventListener('click',()=>{const v=vs[cur],f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f){try{const p=f.call(v);if(p&&p.catch)p.catch(()=>{})}catch(e){}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused&&cur>=0)run(vs[cur])});
@@ -330,7 +369,6 @@ requestAnimationFrame(loop);
 /* ---------- top bar gets a background once the page moves ---------- */
 const bar2=$('body>header'),down=()=>bar2.classList.toggle('down',scrollY>30);
 addEventListener('scroll',down,{passive:true});down();
-if($('#work'))$('#see').hidden=false;
 
 /* ---------- email screen ---------- */
 const TO='alex.tugui8b@outlook.com',ask=$('#ask'),who=$('#who'),org=$('#org'),subj=$('#subj'),msg=$('#msg');
