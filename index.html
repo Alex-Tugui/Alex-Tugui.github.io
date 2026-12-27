@@ -2,107 +2,252 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alex Tugui portfolio</title>
 <meta name="description" content="Alex Tugui, electrical engineering student in Windsor, Ontario. Robots, 3D printed mechanisms, circuits and games.">
+<meta name="theme-color" content="#121c36">
+<meta property="og:title" content="Alex Tugui">
+<meta property="og:description" content="Electrical engineering student. I design, print and wire things that move.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alex-tugui.github.io/">
+<meta property="og:image" content="https://alex-tugui.github.io/clips/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2a4a'/%3E%3Cg fill='%23d0a95f' font-family='Georgia,serif' font-size='30'%3E%3Ctext x='7' y='42'%3EA%3C/text%3E%3Ctext x='37' y='42'%3ET%3C/text%3E%3C/g%3E%3Crect x='31' y='14' width='2.5' height='36' fill='%23d0a95f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5c5c5c,#a9a6a0);--line:light-dark(#e3e1dc,#2c2b29);--gold:#c9a227}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--navy:#121c36;--card:#1c2a4a;--ivory:#f5f0e4;--mute:#b4bdd2;--gold:#d0a95f;--line:rgba(208,169,95,.28);--pad:clamp(18px,3.4vw,64px);--ease:cubic-bezier(.76,0,.18,1);--serif:"EB Garamond",Garamond,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1{font-family:Archivo,Inter,sans-serif;line-height:1.02;margin:0}
-p{margin:0 0 12px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--navy);color:var(--ivory);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* full-screen layout */
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#glow,#traces{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#glow{z-index:-3;opacity:.62}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#121c36 8%,rgba(18,28,54,.8) 34%,rgba(18,28,54,.42)),linear-gradient(0deg,rgba(18,28,54,.95) 2%,rgba(18,28,54,0) 34%)}
+#traces{z-index:-1}
+
+/* top bar */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(14px,2.2vh,26px) var(--pad)}
+.mark{font:500 34px/1 var(--serif);color:var(--gold);display:flex;align-items:center;gap:9px;text-decoration:none}
+.mark i{width:2px;height:34px;background:var(--gold)}
+nav{display:flex;align-items:center;gap:clamp(2px,1vw,12px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;background:linear-gradient(var(--gold),var(--gold)) 14px 32px/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
+nav a:hover{background-size:calc(100% - 28px) 1.5px}
+nav .go,nav .go:hover{background:var(--gold);color:#141d35;font-weight:600;border-radius:4px;padding:0 20px;transition:background .2s}
+nav .go:hover{background:#e6c485}
+
+/* middle */
+.mid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,3vw,56px);padding-left:var(--pad)}
+h1{font:500 clamp(76px,min(11.2vw,21.5vh),230px)/.82 var(--serif);letter-spacing:-.035em;margin-left:-.03em}
+h1 span{display:block;overflow:hidden;padding:.06em .06em .36em 0;margin-bottom:-.36em}
+h1 b{display:block;font-weight:inherit}
+.role{font-size:clamp(17px,1.35vw,23px);line-height:1.4;font-weight:500;max-width:27ch;text-wrap:balance;margin-top:calc(clamp(76px,min(11.2vw,21.5vh),230px)*.3)}
+.facts{color:var(--mute);font-size:15px;margin-top:clamp(10px,1.8vh,18px);max-width:34ch}
+
+/* clip stage: as large as the window allows, running off the right edge */
+.stage{--w:min(64vw,calc((100vh - 226px)*1.73));--w:min(64vw,calc((100svh - 226px)*1.73));width:var(--w);aspect-ratio:1.73;position:relative;perspective:1400px}
+.screen{position:absolute;inset:0;overflow:hidden;background:#0a1020;border-radius:6px 0 0 6px;box-shadow:0 40px 90px -20px rgba(4,8,20,.8);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transform-origin:100% 50%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.screen video.on,.screen video.was{visibility:visible}
+.screen video.on{z-index:2}
+#bar{position:absolute;z-index:3;top:0;bottom:0;left:0;width:5px;margin-left:-2px;background:var(--gold);box-shadow:0 0 26px 3px rgba(208,169,95,.65);opacity:0}
+
+/* project selector */
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:clamp(16px,2.4vw,44px);align-items:start;padding:clamp(14px,2.6vh,28px) var(--pad) max(clamp(16px,2.8vh,30px),env(safe-area-inset-bottom))}
+.pick{text-align:left;position:relative;padding-top:16px;opacity:.68;transition:opacity .3s}
+.pick:hover,.pick.on{opacity:1}
+.pick::before,.pick i{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:rgba(245,240,228,.22)}
+.pick i{background:var(--gold);transform:scaleX(var(--p,0));transform-origin:0 50%}
+.pick strong{display:block;font:500 clamp(21px,1.75vw,30px)/1.15 var(--serif)}
+.pick span{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.tools{display:flex;gap:8px;padding-top:12px}
+.tools button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
+.tools button:hover{background:var(--gold);color:#141d35}
+.tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* opening: the card's gold bar grows, then the card front parts */
+.open{position:fixed;inset:0;z-index:20;pointer-events:none;animation:gone 0s 1.75s forwards}
+.open div{position:absolute;top:0;bottom:0;width:50.1%;background:var(--card);display:flex;align-items:center;font:500 clamp(110px,17vw,250px)/1 var(--serif);color:var(--gold);animation:.85s .9s var(--ease) forwards}
+.open .l{left:0;justify-content:flex-end;padding-right:clamp(20px,3vw,46px);animation-name:goL}
+.open .r{right:0;padding-left:clamp(20px,3vw,46px);animation-name:goR}
+.open i{position:absolute;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;background:var(--gold);transform:scaleY(.24);animation:grow .55s .35s var(--ease) forwards,fade .5s 1.15s forwards}
+@keyframes grow{to{transform:scaleY(1)}}@keyframes fade{to{opacity:0}}
+@keyframes goL{to{transform:translateX(-100%)}}@keyframes goR{to{transform:translateX(100%)}}@keyframes gone{to{visibility:hidden}}
+h1 b{animation:up .9s 1.25s cubic-bezier(.16,.9,.24,1) backwards}h1 span+span b{animation-delay:1.35s}
+@keyframes up{from{transform:translateY(110%)}}
+.seen .open{display:none}.seen h1 b{animation-delay:.1s}.seen h1 span+span b{animation-delay:.2s}
+
+@media(max-width:900px),(max-aspect-ratio:1/1){
+.hero{grid-template-rows:auto auto 1fr}
+nav a{padding:0 9px;font-size:14px;background-position:9px 32px}nav .go{padding:0 14px}
+.mark{font-size:28px}.mark i{height:28px}
+.mid{grid-template-columns:minmax(0,1fr);padding:clamp(8px,2.5vh,30px) 0 0;gap:clamp(20px,3vh,36px)}
+.mid>div:first-child{padding:0 var(--pad)}
+h1{font-size:clamp(60px,19.5vw,170px)}h1 span{display:inline-block;margin-right:.1em}
+h1{white-space:nowrap}
+.role{margin-top:calc(clamp(60px,19.5vw,170px)*.3);max-width:32ch}
+.stage{--w:100vw}.screen{border-radius:0;transform:none}
+.picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;padding-top:22px;align-content:start}
+.pick{padding-top:12px}.pick strong{font-size:clamp(18px,3vw,26px)}
+.tools{grid-column:1/-1;padding-top:0}
+.hero::before{background:linear-gradient(0deg,#121c36 8%,rgba(18,28,54,.5) 60%,rgba(18,28,54,.8))}
+}
+@media(max-width:560px){.pick span{font-size:13px;line-height:1.35}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.open{display:none}.screen{transform:none}}
 </style>
+<script>try{if(sessionStorage.seen)document.documentElement.className='seen';sessionStorage.seen=1}catch(e){}</script>
 </head>
 <body>
+<div class="open" aria-hidden="true"><div class="l">A</div><div class="r">T</div><i></i></div>
 
-<style>
-.top{display:flex;align-items:center;padding:16px max(5vw,16px);max-width:1360px;margin:0 auto}
-.mark{font:800 20px Archivo,sans-serif;display:flex;align-items:center;gap:8px}
-.mark i{width:2px;height:20px;background:var(--gold);display:inline-block}
-.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1360px;margin:0 auto;padding:clamp(12px,3vw,40px) max(5vw,16px) clamp(32px,5vw,72px);min-height:calc(100svh - 62px)}
-h1{font-size:clamp(46px,6vw,92px);font-weight:800;letter-spacing:-.02em}
-.role{font:600 clamp(18px,1.6vw,22px) Inter,sans-serif;margin:20px 0 10px;max-width:34ch}
-.lede{color:var(--mute);font-size:17px;max-width:42ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--ink);color:var(--ink)}
-.btn.pri{background:var(--ink);color:var(--bg)}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--mute);font-size:15px}
-.facts b{color:var(--ink);font-weight:600}
-.plate{position:relative}
-.plate::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--gold);border-radius:20px}
-.frame{position:relative;aspect-ratio:17/10;border-radius:18px;overflow:hidden;background:#0b0b0b}
-.frame video{position:absolute;inset:0;width:100%;height:100%}
-.frame video{object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .35s ease,transform 3.6s ease-out}
-.frame video.on{opacity:1;transform:scale(1)}
-.cap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
-#cap{color:var(--ink);font:700 clamp(15px,1.4vw,19px) Archivo,Inter,sans-serif}
-.ticks{display:flex;gap:6px}
-.ticks button{width:44px;height:28px;padding:11px 0;border:0;background:none;cursor:pointer}
-.ticks button i{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.ticks button i::after{content:"";display:block;height:100%;width:0;background:var(--gold)}
-.ticks button.on i::after{width:100%;animation:fill var(--d,3.2s) linear forwards}
-.ticks button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
-@keyframes fill{from{width:0}to{width:100%}}
-@media(max-width:860px){
-.hero{grid-template-columns:minmax(0,1fr);min-height:0}
-.frame{aspect-ratio:4/3}
-.plate::before{inset:12px -8px -12px 8px}
-.cap{margin-top:30px}
-}
-</style>
+<div class="hero">
+  <canvas id="glow" width="96" height="54" aria-hidden="true"></canvas>
+  <canvas id="traces" aria-hidden="true"></canvas>
 
-<div class="top"><span class="mark">A<i></i>T</span></div>
+  <header>
+    <a class="mark" href="./" aria-label="Alex Tugui, home">A<i></i>T</a>
+    <nav aria-label="Links">
+      <a href="https://github.com/Alex-Tugui">GitHub</a>
+      <a href="https://www.linkedin.com/in/Alex-Tugui">LinkedIn</a>
+      <a class="go" href="mailto:alex.tugui8b@outlook.com">Email me</a>
+    </nav>
+  </header>
 
-<main class="hero">
-  <div>
-    <h1>Alex Tugui</h1>
-    <p class="role">Electrical engineering student. I design, print and wire things that move.</p>
-    <p class="lede">Robots, 3D printed mechanisms, circuits and a game in progress. I learn by building, I document what fails, and my bedroom is set up as a small lab.</p>
-    <div class="cta">
-      <a class="btn pri" href="mailto:alex.tugui8b@outlook.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/Alex-Tugui">LinkedIn</a>
+  <main class="mid">
+    <div>
+      <h1 aria-label="Alex Tugui"><span><b>Alex</b></span><span><b>Tugui</b></span></h1>
+      <p class="role">Electrical engineering student. I design, print and wire things that move.</p>
+      <p class="facts">Windsor, Ontario. Open to co-op, freelance work and events.</p>
     </div>
-    <div class="facts">
-      <span><b>Based in</b> Windsor, Ontario</span>
-      <span><b>Open to</b> co-op, freelance, events</span>
-    </div>
-  </div>
-  <div class="stage">
-    <div class="plate"><div class="frame" aria-label="Short clips of Alex's projects">
-      <video muted playsinline preload="auto" poster="clips/cycloid.jpg" src="clips/cycloid.mp4" style="object-position:50% 55%"></video>
-      <video muted playsinline preload="auto" poster="clips/game.jpg" src="clips/game.mp4" style="object-position:50% 50%"></video>
-      <video muted playsinline preload="auto" poster="clips/robot.jpg" src="clips/robot.mp4" style="object-position:50% 42%"></video>
-    </div></div>
-    <div class="cap">
-        <span id="cap">3D printed cycloidal drive</span>
-        <div class="ticks" role="group" aria-label="Choose clip">
-          <button type="button" aria-label="Cycloidal drive clip"><i></i></button>
-          <button type="button" aria-label="Roblox game clip"><i></i></button>
-          <button type="button" aria-label="Autonomous robot clip"><i></i></button>
+    <div class="stage" id="stage">
+      <div class="screen">
+        <video muted playsinline preload="auto" poster="clips/cycloid.jpg?v=3" src="clips/cycloid.mp4?v=3" aria-label="A hand turning a 3D printed cycloidal drive"></video>
+        <video muted playsinline preload="auto" poster="clips/game.jpg?v=3" src="clips/game.mp4?v=3" aria-label="Gameplay from Alex's Roblox carrot game"></video>
+        <video muted playsinline preload="auto" poster="clips/robot.jpg?v=3" src="clips/robot.mp4?v=3" aria-label="A small robot car following a black line"></video>
+        <div id="bar"></div>
       </div>
     </div>
+  </main>
+
+  <div class="picks" role="group" aria-label="Choose a project clip">
+    <button class="pick" type="button"><i></i><strong>Cycloidal drive</strong><span>3D printed gearbox for a robot arm</span></button>
+    <button class="pick" type="button"><i></i><strong>Carrot game</strong><span>Roblox game, in development</span></button>
+    <button class="pick" type="button"><i></i><strong>Autonomous robot</strong><span>Follows a line on its own</span></button>
+    <div class="tools">
+      <button id="play" type="button" aria-label="Pause clips"></button>
+      <button id="full" type="button" aria-label="Watch this clip full screen"><svg viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button>
+    </div>
   </div>
-</main>
+</div>
 
 <script>
 {
-const vs=[...document.querySelectorAll('.frame video')],tk=[...document.querySelectorAll('.ticks button')],cap=document.getElementById('cap');
-const names=['3D printed cycloidal drive','Roblox carrot game','Autonomous line-following robot'];
-const dflt=[3.2,6.4,3.2];
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let cur=-1,timer=0;
-const show=i=>{clearTimeout(timer);cur=(i+3)%3;const v=vs[cur],d=(v.duration&&isFinite(v.duration))?v.duration:dflt[cur];
-vs.forEach((x,k)=>{x.classList.toggle('on',k===cur);if(k!==cur)x.pause()});
-tk.forEach((t,k)=>{t.classList.remove('on');if(k===cur){t.style.setProperty('--d',d+'s');void t.offsetWidth;t.classList.add('on')}});
-cap.textContent=names[cur];v.currentTime=0;
-if(!still){const p=v.play();if(p&&p.catch)p.catch(()=>{});timer=setTimeout(()=>show(cur+1),d*1000+150)}};
-tk.forEach((t,k)=>t.addEventListener('click',()=>show(k)));
-show(0);
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vs=all('.screen video'),picks=all('.pick'),bar=$('#bar'),stage=$('#stage'),screenEl=$('.screen'),playB=$('#play');
+const ease='cubic-bezier(.76,0,.18,1)';
+let cur=-1,paused=calm,pulseAt=-1e9,anims=[];
+
+/* ---------- clip reel: the gold bar wipes each clip into the next ---------- */
+const icon=()=>{playB.innerHTML=paused?'<svg viewBox="0 0 20 20"><path d="M6 3.5v13l10-6.500z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>';playB.setAttribute('aria-label',paused?'Play clips':'Pause clips')};
+const run=v=>{const p=v.play();if(p)p.catch(()=>{})};
+function show(i){
+  i=(i+3)%3;if(i===cur)return;
+  anims.forEach(a=>a.cancel());anims=[];
+  const old=vs[cur],v=vs[i];cur=i;
+  vs.forEach(x=>{x.classList.remove('on','was');if(x!==v)x.pause()});
+  if(old)old.classList.add('was');
+  v.classList.add('on');v.currentTime=0;
+  picks.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i);b.style.setProperty('--p',0)});
+  if(!paused)run(v);
+  pulseAt=performance.now();
+  if(old&&!calm&&v.animate){
+    const o={duration:850,easing:ease};
+    anims=[v.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)'}],o),
+      bar.animate([{left:'100%',opacity:1},{left:'0%',opacity:1}],o)];
+  }
+}
+vs.forEach((v,k)=>v.addEventListener('ended',()=>{if(k===cur&&!paused)show(cur+1)}));
+picks.forEach((b,k)=>b.addEventListener('click',()=>{if(k===cur){vs[k].currentTime=0;if(!paused)run(vs[k])}else show(k)}));
+playB.addEventListener('click',()=>{paused=!paused;icon();paused?vs[cur].pause():run(vs[cur])});
+$('#full').addEventListener('click',()=>{const v=vs[cur],f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f){try{const p=f.call(v);if(p&&p.catch)p.catch(()=>{})}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused&&cur>=0)run(vs[cur])});
+icon();show(0);
+
+/* ---------- the stage leans toward the cursor ---------- */
+let mx=-999,my=-999;
+if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY+scrollY;
+    screenEl.style.setProperty('--ry',((e.clientX/innerWidth-.5)*-5).toFixed(2)+'deg');
+    screenEl.style.setProperty('--rx',((e.clientY/innerHeight-.5)*3).toFixed(2)+'deg')});
+  document.documentElement.addEventListener('pointerleave',()=>{mx=my=-999;screenEl.style.setProperty('--ry','0deg');screenEl.style.setProperty('--rx','0deg')});
+}
+
+/* ---------- glow: the clip's own colours light the room ---------- */
+const g=$('#glow').getContext('2d'),tiny=document.createElement('canvas');tiny.width=12;tiny.height=7;
+const tg=tiny.getContext('2d');g.imageSmoothingQuality='high';
+const glow=()=>{const v=vs[cur];if(v&&v.readyState>1){tg.globalAlpha=.16;tg.drawImage(v,0,0,12,7);g.drawImage(tiny,0,0,96,54)}};
+
+/* ---------- circuit traces run from the left edge to the stage ---------- */
+const cv=$('#traces'),c=cv.getContext('2d');let W=0,H=0,T=[];
+function layout(){
+  const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);T=[];
+  const s=stage.getBoundingClientRect(),h=cv.getBoundingClientRect().top,top=s.top-h,bot=s.bottom-h;
+  const add=pts=>{const seg=[0];for(let i=1;i<pts.length;i++)seg.push(seg[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));T.push({pts,seg,len:seg[seg.length-1]})};
+  if(s.left<120)return; /* phones: the text sits where the traces would run */
+  const n=9,P=parseFloat(getComputedStyle($('header')).paddingLeft);
+  /* below the stage: down, 45 degrees, then left under the text */
+  const room=$('.picks').getBoundingClientRect().top-r.top+4-bot,g1=Math.min(9,(room-14)/n);
+  for(let i=0;i<n&&g1>3;i++){
+    const x=s.left+s.width*.12+i*g1*1.7,y=bot+10+i*g1;
+    add([[x,bot-10],[x,y-8],[x-8,y],[P+(n-i)*W*.022,y]]);
+  }
+  /* above the stage: up, 45 degrees, then left between the logo and the links */
+  const g2=Math.min(8,(top-16)/(n+1));
+  for(let i=0;i<n&&g2>3;i++){
+    const x=s.left+s.width*.1+i*g2*1.7,y=top-12-i*g2;
+    add([[x,top+10],[x,y+12],[x-12,y],[Math.max(P+150,s.left-W*.2)+i*W*.012,y]]);
+  }
+  /* beside the name: short tracks that stop at the last letter */
+  const name=Math.max(...all('h1 b').map(b=>{const q=document.createRange();q.selectNodeContents(b);return q.getBoundingClientRect().right})),free=s.left-name;
+  if(free>70)for(let i=0;i<7;i++){
+    const y=top+s.height*.3+i*13,x=name+26+(i%2)*14,k=Math.min(free*.4,60);
+    add([[s.left+10,y+k],[x+k+16-i*2,y+k],[x+16-i*2,y],[x,y]]);
+  }
+}
+const at=(t,q)=>{let i=1;while(i<t.seg.length-1&&t.seg[i]<q)i++;const f=(q-t.seg[i-1])/((t.seg[i]-t.seg[i-1])||1),a=t.pts[i-1],b=t.pts[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+const path=t=>{c.moveTo(...t.pts[0]);for(let i=1;i<t.pts.length;i++)c.lineTo(...t.pts[i])};
+function draw(now){
+  c.clearRect(0,0,W,H);c.lineWidth=1.2;c.lineJoin='round';
+  c.strokeStyle='rgba(208,169,95,.2)';c.beginPath();T.forEach(path);c.stroke();
+  c.fillStyle='rgba(208,169,95,.42)';T.forEach(t=>{const e=t.pts[t.pts.length-1];c.beginPath();c.arc(e[0],e[1],3,0,7);c.fill()});
+  if(mx>-900){const y=my-cv.getBoundingClientRect().top-scrollY,r=c.createRadialGradient(mx,y,0,mx,y,240);r.addColorStop(0,'rgba(240,205,135,.95)');r.addColorStop(1,'rgba(240,205,135,0)');c.strokeStyle=r;c.lineWidth=1.6;c.beginPath();T.forEach(path);c.stroke()}
+  if(calm)return;
+  c.lineCap='round';
+  T.forEach((t,i)=>{ /* a burst on every clip change, then a slow idle pulse */
+    const burst=(now-pulseAt-(i%9)*45)/1300,idle=((now/5200+i*.37)%1)*2.2;
+    for(const [p,a] of [[burst,1],[idle,.55]]){
+      if(p<0||p>1.1)continue;const head=p*(t.len+90);
+      for(let k=0;k<9;k++){const q1=head-k*10,q0=q1-10;if(q1<0||q0>t.len)continue;
+        const A=at(t,Math.max(0,q0)),B=at(t,Math.min(t.len,q1));
+        c.strokeStyle='rgba(247,217,155,'+(a*(1-k/9)).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.moveTo(...A);c.lineTo(...B);c.stroke()}
+    }
+  });
+}
+let last=0;
+function loop(now){
+  const v=vs[cur];if(v&&v.duration)picks[cur].style.setProperty('--p',(v.currentTime/v.duration).toFixed(4));
+  if(now-last>30){last=now;glow();draw(now)}
+  requestAnimationFrame(loop);
+}
+const ro=new ResizeObserver(layout);ro.observe(cv);ro.observe(stage);layout();
+requestAnimationFrame(loop);
 }
 </script>
 </body>
