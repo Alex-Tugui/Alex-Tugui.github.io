@@ -39,6 +39,7 @@ header.down{background:var(--navy)}
 nav{display:flex;align-items:center;gap:clamp(2px,1vw,12px)}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;background:linear-gradient(var(--gold),var(--gold)) 14px 32px/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
 nav a:hover{background-size:calc(100% - 28px) 1.5px}
+nav .go{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 nav .go,nav .go:hover{background:var(--gold);color:#141d35;font-weight:600;border-radius:4px;padding:0 20px;transition:background .2s}
 nav .go:hover{background:#e6c485}
 
@@ -51,7 +52,7 @@ h1 b{display:block;font-weight:inherit}
 .role{font-size:clamp(18px,1.5vw,26px);line-height:1.35;font-weight:600;max-width:24ch;text-wrap:balance;margin-top:6px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.4vh,26px)}
 .cta a,.cta button,.send>*{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--gold);transition:background .2s,color .2s}
-.cta [hidden]{display:none}
+.cta[hidden]{display:none}
 .cta .main,.send .main{background:var(--gold);color:#141d35}.cta .main:hover,.send .main:hover{background:#e6c485}
 .cta button:not(.main):hover,.send>:not(.main):hover{background:rgba(208,169,95,.16)}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(8px,1.3vh,14px) 18px;align-items:center;margin:clamp(16px,2.8vh,32px) 0 0;font-size:15px}
@@ -152,7 +153,7 @@ h1{white-space:nowrap}
   <a class="mark" href="./" aria-label="Alex Tugui, home">A<i></i>T</a>
   <nav aria-label="Links">
     <a href="https://www.linkedin.com/in/Alex-Tugui">LinkedIn</a>
-    <a class="go" href="mailto:alex.tugui8b@outlook.com">Email me</a>
+    <button class="go" type="button" data-ask="coop">Work with me</button>
   </nav>
 </header>
 
@@ -165,12 +166,8 @@ h1{white-space:nowrap}
       <h1 aria-label="Alex Tugui"><span><b>Alex</b></span><span><b>Tugui</b></span></h1>
       <p class="year">2nd year electrical engineering student</p>
       <p class="role">Let's build great things together.</p>
-      <div class="cta">
-        <!-- "See my work" shows itself as soon as a section with id="work" exists; until then "Work with me" fills in -->
-        <a class="main" id="see" href="#work" hidden>See my work</a>
-        <button class="main" id="hire" type="button" data-ask="coop">Work with me</button>
-        <button type="button" data-ask="resume">Get my resume</button>
-      </div>
+      <!-- shows itself once a section with id="work" exists -->
+      <div class="cta" id="see" hidden><a class="main" href="#work">See my work</a></div>
       <dl class="facts">
         <dt>Based in</dt><dd>Windsor, Ontario</dd>
         <dt>Open to</dt><dd><ul><li>Co-op / internships</li><li>Freelancing</li><li>Work</li></ul></dd>
@@ -336,7 +333,7 @@ requestAnimationFrame(loop);
 /* ---------- top bar gets a background once the page moves ---------- */
 const bar2=$('body>header'),down=()=>bar2.classList.toggle('down',scrollY>30);
 addEventListener('scroll',down,{passive:true});down();
-if($('#work')){$('#see').hidden=false;$('#hire').hidden=true}
+if($('#work'))$('#see').hidden=false;
 
 /* ---------- email screen ---------- */
 const TO='alex.tugui8b@outlook.com',ask=$('#ask'),who=$('#who'),org=$('#org'),subj=$('#subj'),msg=$('#msg');
