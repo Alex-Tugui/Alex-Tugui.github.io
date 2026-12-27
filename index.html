@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alex Tugui portfolio</title>
-<meta name="description" content="Alex Tugui, electrical engineering student in Windsor, Ontario. Robots, 3D printed mechanisms, circuits and games.">
+<meta name="description" content="Alex Tugui, 2nd year electrical engineering student in Windsor, Ontario. Robots, 3D printed mechanisms, circuits and games.">
 <meta name="theme-color" content="#121c36">
 <meta property="og:title" content="Alex Tugui">
-<meta property="og:description" content="Electrical engineering student. I design, print and wire things that move.">
+<meta property="og:description" content="2nd year electrical engineering student. I take ideas from CAD to working hardware.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alex-tugui.github.io/">
 <meta property="og:image" content="https://alex-tugui.github.io/clips/share.jpg">
@@ -43,11 +43,19 @@ nav .go:hover{background:#e6c485}
 
 /* middle */
 .mid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,3vw,56px);padding-left:var(--pad)}
-h1{font:500 clamp(76px,min(11.2vw,21.5vh),230px)/.82 var(--serif);letter-spacing:-.035em;margin-left:-.03em}
+h1{font:500 clamp(76px,min(11.2vw,17vh),230px)/.82 var(--serif);letter-spacing:-.035em;margin-left:-.03em}
 h1 span{display:block;overflow:hidden;padding:.06em .06em .36em 0;margin-bottom:-.36em}
 h1 b{display:block;font-weight:inherit}
-.role{font-size:clamp(17px,1.35vw,23px);line-height:1.4;font-weight:500;max-width:27ch;text-wrap:balance;margin-top:calc(clamp(76px,min(11.2vw,21.5vh),230px)*.3)}
-.facts{color:var(--mute);font-size:15px;margin-top:clamp(10px,1.8vh,18px);max-width:34ch}
+.year{color:var(--gold);font-weight:500;font-size:clamp(15px,1.15vw,19px);margin-top:calc(clamp(76px,min(11.2vw,17vh),230px)*.3)}
+.role{font-size:clamp(18px,1.5vw,26px);line-height:1.35;font-weight:600;max-width:24ch;text-wrap:balance;margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.4vh,26px)}
+.cta a,.cta button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--gold);transition:background .2s,color .2s}
+.cta a{background:var(--gold);color:#141d35}.cta a:hover{background:#e6c485}
+.cta button{min-width:146px;justify-content:center}.cta button:hover{background:rgba(208,169,95,.16)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(8px,1.3vh,14px) 18px;align-items:center;margin:clamp(16px,2.8vh,32px) 0 0;font-size:15px}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500}
+.facts ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.facts li{padding:5px 13px;border-radius:99px;border:1px solid rgba(208,169,95,.5);background:rgba(208,169,95,.12);font-size:14px;white-space:nowrap}
 
 /* clip stage: as large as the window allows, running off the right edge */
 .stage{--w:min(64vw,calc((100vh - 226px)*1.73));--w:min(64vw,calc((100svh - 226px)*1.73));width:var(--w);aspect-ratio:1.73;position:relative;perspective:1400px}
@@ -90,14 +98,14 @@ nav a{padding:0 9px;font-size:14px;background-position:9px 32px}nav .go{padding:
 .mid>div:first-child{padding:0 var(--pad)}
 h1{font-size:clamp(60px,19.5vw,170px)}h1 span{display:inline-block;margin-right:.1em}
 h1{white-space:nowrap}
-.role{margin-top:calc(clamp(60px,19.5vw,170px)*.3);max-width:32ch}
+.year{margin-top:calc(clamp(60px,19.5vw,170px)*.28)}.role{max-width:30ch}
 .stage{--w:100vw}.screen{border-radius:0;transform:none}
 .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;padding-top:22px;align-content:start}
 .pick{padding-top:12px}.pick strong{font-size:clamp(18px,3vw,26px)}
 .tools{grid-column:1/-1;padding-top:0}
 .hero::before{background:linear-gradient(0deg,#121c36 8%,rgba(18,28,54,.5) 60%,rgba(18,28,54,.8))}
 }
-@media(max-width:560px){.pick span{font-size:13px;line-height:1.35}}
+@media(max-width:560px){.facts{column-gap:14px;font-size:14px}.facts ul{gap:5px}.facts li{padding:4px 9px;font-size:13px}.pick span{font-size:13px;line-height:1.35}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.open{display:none}.screen{transform:none}}
 </style>
 <script>try{if(sessionStorage.seen)document.documentElement.className='seen';sessionStorage.seen=1}catch(e){}</script>
@@ -112,7 +120,6 @@ h1{white-space:nowrap}
   <header>
     <a class="mark" href="./" aria-label="Alex Tugui, home">A<i></i>T</a>
     <nav aria-label="Links">
-      <a href="https://github.com/Alex-Tugui">GitHub</a>
       <a href="https://www.linkedin.com/in/Alex-Tugui">LinkedIn</a>
       <a class="go" href="mailto:alex.tugui8b@outlook.com">Email me</a>
     </nav>
@@ -121,13 +128,21 @@ h1{white-space:nowrap}
   <main class="mid">
     <div>
       <h1 aria-label="Alex Tugui"><span><b>Alex</b></span><span><b>Tugui</b></span></h1>
-      <p class="role">Electrical engineering student. I design, print and wire things that move.</p>
-      <p class="facts">Windsor, Ontario. Open to co-op, freelance work and events.</p>
+      <p class="year">2nd year electrical engineering student</p>
+      <p class="role">I take ideas from CAD to working hardware. Put me on your team.</p>
+      <div class="cta">
+        <a href="mailto:alex.tugui8b@outlook.com?subject=Let%27s%20work%20together">Work with me</a>
+        <button id="copy" type="button">Copy my email</button>
+      </div>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Windsor, Ontario</dd>
+        <dt>Open to</dt><dd><ul><li>Co-op / internships</li><li>Freelancing</li><li>Work</li></ul></dd>
+      </dl>
     </div>
     <div class="stage" id="stage">
       <div class="screen">
         <video muted playsinline preload="auto" poster="clips/cycloid.jpg?v=3" src="clips/cycloid.mp4?v=3" aria-label="A hand turning a 3D printed cycloidal drive"></video>
-        <video muted playsinline preload="auto" poster="clips/game.jpg?v=3" src="clips/game.mp4?v=3" aria-label="Gameplay from Alex's Roblox carrot game"></video>
+        <video muted playsinline preload="auto" poster="clips/game.jpg?v=3" src="clips/game.mp4?v=3" aria-label="Gameplay from Rabbit Season, Alex's Roblox game"></video>
         <video muted playsinline preload="auto" poster="clips/robot.jpg?v=3" src="clips/robot.mp4?v=3" aria-label="A small robot car following a black line"></video>
         <div id="bar"></div>
       </div>
@@ -136,7 +151,7 @@ h1{white-space:nowrap}
 
   <div class="picks" role="group" aria-label="Choose a project clip">
     <button class="pick" type="button"><i></i><strong>Cycloidal drive</strong><span>3D printed gearbox for a robot arm</span></button>
-    <button class="pick" type="button"><i></i><strong>Carrot game</strong><span>Roblox game, in development</span></button>
+    <button class="pick" type="button"><i></i><strong>Rabbit Season</strong><span>Roblox game, in development</span></button>
     <button class="pick" type="button"><i></i><strong>Autonomous robot</strong><span>Follows a line on its own</span></button>
     <div class="tools">
       <button id="play" type="button" aria-label="Pause clips"></button>
@@ -177,6 +192,8 @@ picks.forEach((b,k)=>b.addEventListener('click',()=>{if(k===cur){vs[k].currentTi
 playB.addEventListener('click',()=>{paused=!paused;icon();paused?vs[cur].pause():run(vs[cur])});
 $('#full').addEventListener('click',()=>{const v=vs[cur],f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f){try{const p=f.call(v);if(p&&p.catch)p.catch(()=>{})}catch(e){}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused&&cur>=0)run(vs[cur])});
+const copyB=$('#copy');
+copyB.addEventListener('click',async()=>{const m='alex.tugui8b@outlook.com';try{await navigator.clipboard.writeText(m);copyB.textContent='Copied'}catch(e){copyB.textContent=m}setTimeout(()=>copyB.textContent='Copy my email',2500)});
 icon();show(0);
 
 /* ---------- the stage leans toward the cursor ---------- */
@@ -215,7 +232,7 @@ function layout(){
     add([[x,top+10],[x,y+12],[x-12,y],[Math.max(P+150,s.left-W*.2)+i*W*.012,y]]);
   }
   /* beside the name: short tracks that stop at the last letter */
-  const name=Math.max(...all('h1 b').map(b=>{const q=document.createRange();q.selectNodeContents(b);return q.getBoundingClientRect().right})),free=s.left-name;
+  const name=Math.max(...all('h1 b,.year,.role').map(b=>{const q=document.createRange();q.selectNodeContents(b);return q.getBoundingClientRect().right})),free=s.left-name;
   if(free>70)for(let i=0;i<7;i++){
     const y=top+s.height*.3+i*13,x=name+26+(i%2)*14,k=Math.min(free*.4,60);
     add([[s.left+10,y+k],[x+k+16-i*2,y+k],[x+16-i*2,y],[x,y]]);
