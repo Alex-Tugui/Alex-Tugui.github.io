@@ -82,7 +82,7 @@ h1 b{display:block;font-weight:inherit}
 .tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* closing call */
-.last{display:block;width:100%;background:var(--gold);color:#141d35;text-align:left;padding:clamp(56px,13vh,150px) var(--pad);position:relative;overflow:hidden}
+.last{display:block;width:100%;background:var(--gold);color:#141d35;text-align:left;padding:clamp(56px,13vh,150px) var(--pad) calc(clamp(56px,13vh,150px) + env(safe-area-inset-bottom));position:relative;overflow:hidden}
 .last::before{content:"";position:absolute;inset:0;background:#e6c485;transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
 .last:hover::before,.last:focus-visible::before{transform:none}
 .last:focus-visible{outline:3px solid #141d35;outline-offset:-10px}
@@ -90,8 +90,6 @@ h1 b{display:block;font-weight:inherit}
 .last svg{flex:none;width:.62em;height:.62em;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .5s var(--ease)}
 .last:hover svg{transform:translateX(.08em)}
 .last small{position:relative;display:block;margin-top:clamp(14px,2.4vh,28px);font:500 clamp(16px,1.5vw,22px)/1.4 Inter,sans-serif}
-footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding:22px var(--pad) max(22px,env(safe-area-inset-bottom));font-size:15px;color:var(--mute)}
-footer a{color:var(--ivory);text-underline-offset:4px}
 
 /* email screen */
 dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(20px,4vw,38px);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;background:var(--card);color:var(--ivory);box-shadow:0 40px 120px rgba(4,8,20,.7)}
@@ -200,7 +198,6 @@ h1{white-space:nowrap}
   <span>Work with me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M14 4l8 8-8 8"/></svg></span>
   <small>Co-op, freelancing or a job. Tell me what you need.</small>
 </button>
-<footer><span>Alex Tugui, Windsor, Ontario</span><a href="mailto:alex.tugui8b@outlook.com">alex.tugui8b@outlook.com</a><a href="https://www.linkedin.com/in/Alex-Tugui">LinkedIn</a></footer>
 
 <dialog id="ask" aria-labelledby="askT">
   <header><h2 id="askT">Work with me</h2><button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button></header>
