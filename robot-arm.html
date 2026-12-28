@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>5DOF robot arm, Alex Tugui</title>
-<meta name="description" content="A 5DOF robot arm by Alex Tugui, modelled and simulated in Autodesk Fusion. In progress.">
+<title>6DOF robot arm, Alex Tugui</title>
+<meta name="description" content="A 6DOF robot arm by Alex Tugui, modelled and simulated in Autodesk Fusion. In progress.">
 <meta name="theme-color" content="#1c2a4a">
-<meta property="og:title" content="5DOF robot arm">
+<meta property="og:title" content="6DOF robot arm">
 <meta property="og:description" content="Modelled and simulated in Autodesk Fusion by Alex Tugui. In progress.">
 <meta property="og:url" content="https://alex-tugui.github.io/robot-arm.html">
 <meta property="og:image" content="https://alex-tugui.github.io/clips/arm.jpg">
@@ -67,6 +67,7 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.
 #dimP,#turns path{fill:none;stroke:var(--gold);stroke-width:3.5}
 #dimT{font:500 50px var(--serif)!important;fill:var(--gold)!important}
 #pins circle{fill:var(--navy);stroke:var(--gold);stroke-width:2.5;transition:fill .3s}#pins .on circle{fill:var(--gold)}#pins .on text{fill:#141d35}
+.stage:not(.s2) #pins{visibility:hidden}
 .s1 #load,.s2 #pins,.s3 #dim{opacity:1}
 .s4 .o,.s4 #grip{stroke:var(--gold)}.s4 .n{stroke:#5d5640}.s4 #motor{stroke:var(--gold);fill:#5d5640}.s4 #base{opacity:.25}
 .say{position:absolute;left:var(--pad);top:var(--top);bottom:clamp(64px,11vh,110px);width:min(48vw,900px);display:flex;flex-direction:column;justify-content:center;visibility:hidden;transition:visibility 0s .35s;pointer-events:none}
@@ -105,7 +106,7 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.
 .calc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--mute);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;list-style:none}.calc summary::-webkit-details-marker{display:none}
 .calc button{min-height:44px;margin-top:10px;padding:0 20px;border:1px solid var(--gold);border-radius:4px;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}.calc button:hover{background:rgba(208,169,95,.16)}
 #beam{display:block;width:100%;height:auto;overflow:visible}
-#beam text{fill:var(--mute);font:500 15px Inter,sans-serif;text-anchor:middle}#beam .t{fill:var(--gold);font:500 34px var(--serif)}
+#beam text{fill:var(--mute);font:500 15px Inter,sans-serif;text-anchor:middle}#beam .m{fill:var(--ivory);font-weight:600}#beam .w{fill:var(--mute);font-weight:500;font-size:14px}#beam .t{fill:var(--gold);font:500 34px var(--serif)}
 .bars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,56px);margin-top:14px}
 .bars h3{margin:0;font:500 17px Inter,sans-serif}
 .bars b{display:block;font:500 clamp(44px,5vw,88px)/1 var(--serif);letter-spacing:-.03em;margin:4px 0 14px;white-space:nowrap}
@@ -113,8 +114,21 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.
 .bar i,.key i{background:var(--gold)}.bar u,.key u{background:var(--ivory)}
 .bar s{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:#fff}
 .bars p{font-size:15px;color:var(--mute);margin-top:12px}.bars .over p,.bars .over b{color:#ff9d8a}.bars .over .bar i{background:#ff9d8a}
+.rest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:clamp(20px,3vh,32px) 0 0;padding-top:16px;border-top:1px solid rgba(245,240,228,.2)}.rest dt{font-weight:500;font-size:16px}.rest dd{margin:2px 0 0;font:500 clamp(27px,2.6vw,44px)/1.1 var(--serif);white-space:nowrap}
 .key,.small{font-size:15px;color:var(--mute)}.key{margin-top:18px}.key i,.key u{display:inline-block;width:12px;height:12px;margin-right:8px}.key u{margin-left:18px}
 .small{margin-top:8px;max-width:62ch}
+
+.how{margin-top:clamp(48px,9vh,96px);padding-top:clamp(32px,6vh,60px);border-top:1px solid rgba(245,240,228,.2)}
+.how h3{margin:0;font:500 clamp(25px,2vw,36px)/1.1 var(--serif)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,64px)}
+.why p{color:var(--mute);margin-top:10px;font-size:clamp(16px,1.15vw,19px)}
+.how figure{margin:clamp(30px,6vh,60px) 0 0;padding:clamp(22px,3vw,48px);background:var(--navy);border-radius:6px}
+.how figure h3{color:var(--gold)}.how .eq+h3{margin-top:clamp(26px,4vh,42px)}
+.eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px .5em;margin-top:18px;font:500 clamp(23px,2.05vw,37px)/1.2 var(--serif)}
+.term b{display:block;font-weight:500;font-style:italic;white-space:nowrap}.lead b,.plus b,.up{font-style:normal}
+.term sub,.term sup{font-size:.6em;line-height:0;font-style:normal}.term sub+sup{margin-left:.05em}
+.term small{display:block;font:500 14px/1.3 Inter,sans-serif;color:var(--mute);margin-top:5px;text-align:center}
+.how figcaption{margin-top:clamp(24px,4vh,40px);padding-top:16px;border-top:1px solid rgba(245,240,228,.18);color:var(--mute);font-size:16px}.how figcaption strong{color:var(--ivory);font-weight:600}
 
 /* the plan: a tree read left to right */
 .plan{background:var(--navy);padding:clamp(56px,10vh,116px) var(--pad)}
@@ -154,7 +168,7 @@ h1{font-size:clamp(66px,21vw,190px)}
 .say p{margin-top:6px;max-width:32ch}
 .s0 .say{justify-content:center}
 #names{display:grid;margin-top:14px}#names li,#names li:hover{grid-area:1/1;display:block;opacity:0;visibility:hidden}#names .on,#names .on:hover{opacity:1;visibility:visible}#names button{font-size:clamp(32px,8.6vw,60px);line-height:1.1}#names span{display:block;font-size:17px;margin-top:4px}
-.calc{grid-template-columns:minmax(0,1fr)}.out{order:-1}#beam .m,#beam .t{display:none}
+.calc{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.out{order:-1}#beam .m,#beam .t{display:none}
 .tree{--g:16px}.tree li{display:block}
 .tree ul{padding-left:0;margin-left:16px}.tree ul::before{display:none}
 .tree ul>li{padding:9px 0 9px 20px}.tree ul>li::before{top:30px;width:20px}
@@ -162,6 +176,25 @@ h1{font-size:clamp(66px,21vw,190px)}
 .tree b{display:inline-block}.tree span strong{display:block}.tree span{display:block;padding-left:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:560px){.rest{grid-template-columns:1fr 1fr}}
+/* wide screens: headline above a centred arm, joint names beside the joint */
+@media(min-width:901px) and (min-aspect-ratio:1001/1000){
+#rig{width:100%;top:calc(var(--top) + clamp(96px,18vh,190px));height:auto;bottom:clamp(74px,11vh,112px);height:calc(100% - var(--top) - clamp(96px,18vh,190px) - clamp(74px,11vh,112px));-webkit-mask-image:none;mask-image:none}
+.say{inset:0;width:auto;padding-top:calc(var(--top) + 6px);justify-content:flex-start;align-items:center;text-align:center}
+.say h2,.say h3:not(.five),.say h3.five{display:block;padding:0;font-size:clamp(58px,min(7.4vw,13.5vh),150px);line-height:.95}
+.say h3 b,.say h3 small,.say h3.five small{display:inline;font-size:1em;line-height:inherit;letter-spacing:inherit;margin:0}.say h3 br{display:none}
+.say p{margin-top:clamp(14px,2.4vh,26px);max-width:none}
+.say h3.five{font-size:clamp(44px,min(5vw,9.5vh),100px)}
+#names{position:absolute;margin:0;width:max-content;max-width:36vw}
+#names li,#names li:hover{display:none}#names .on,#names .on:hover{display:block}
+#names button{font-size:clamp(46px,min(4.8vw,9vh),96px);line-height:1;letter-spacing:-.02em}
+#names button::before{display:none}
+#names span{display:block;font-size:clamp(18px,1.5vw,25px);margin-top:8px}
+#names[data-side=left]{translate:-100% -50%}#names[data-side=left] li,#names[data-side=left] button{text-align:right}
+#names[data-side=right]{translate:0 -50%}#names[data-side=right] li,#names[data-side=right] button{text-align:left}
+#names[data-side=top]{translate:-50% -100%}
+}
+#pins g{cursor:pointer}#pins g:focus-visible{outline:none}#pins g:focus-visible circle{stroke:var(--ivory);stroke-width:5}
 </style>
 </head>
 <body>
@@ -177,7 +210,7 @@ h1{font-size:clamp(66px,21vw,190px)}
   <section class="land">
     <video id="loop" muted loop playsinline autoplay preload="auto" poster="clips/arm.jpg" src="clips/arm.mp4" aria-label="The robot arm model swinging through its range of motion in Fusion"></video>
     <div>
-      <h1 aria-label="5DOF robot arm"><span>5DOF</span><span>robot arm</span></h1>
+      <h1 aria-label="6DOF robot arm"><span>6DOF</span><span>robot arm</span></h1>
       <p class="meta"><em>In progress</em> Simulation model, made in Autodesk Fusion</p>
     </div>
     <button class="hold" id="hold" type="button"></button>
@@ -202,40 +235,44 @@ h1{font-size:clamp(66px,21vw,190px)}
           <path d="M168 470a102 22 0 0 0 204 0M360 480l12-12 9 15M180 480l-12-12-9 15"/>
           <path d="M30-46A55 55 0 0 1 30 46M27-60L30-46 45-49M27 60L30 46 45 49"/>
           <path d="M-7-38A15 38 0 0 1-7 38M-10-52L-7-38 7-42M-10 52L-7 38 7 42"/>
+          <path d="M26-34A92 36 0 0 1 26 34M36-46L26-34 41-29M36 46L26 34 41 29"/>
         </g>
         <g id="pins"></g>
       </svg>
       <div class="say on"><h2>The goal</h2><p>What the finished arm has to do.</p></div>
-      <div class="say"><h3><small>Lift</small><b>0.5 kg</b></h3><p>Pick it up, move it and put it down.</p></div>
-      <div class="say"><h3 class="five"><b>5</b><small>degrees of<br>freedom</small></h3>
+      <div class="say"><h3><small>Lift</small> <b>0.5 kg</b></h3><p>Pick it up, move it and put it down.</p></div>
+      <div class="say"><h3 class="five"><b>6</b> <small>degrees of <br>freedom</small></h3>
         <ol id="names">
           <li><button type="button">Base rotation</button><span>Turns the whole arm left and right.</span></li>
           <li><button type="button">Shoulder</button><span>Raises and lowers the whole arm.</span></li>
           <li><button type="button">Elbow</button><span>Bends the arm in the middle.</span></li>
           <li><button type="button">Forearm</button><span>Rolls, so the wrist can face any side.</span></li>
-          <li><button type="button">Wrist</button><span>Tilts the gripper up and down.</span></li>
+          <li><button type="button">Wrist pitch</button><span>Tilts the gripper up and down.</span></li>
+          <li><button type="button">Wrist yaw</button><span>Turns the gripper side to side.</span></li>
         </ol></div>
-      <div class="say"><h3><small>Reach</small><b>500 mm</b></h3><p>From the shoulder to the tip of the gripper.</p></div>
-      <div class="say"><h3><small>Weigh under</small><b>2.5 kg</b></h3><p>With every motor on the arm. The base isn't counted.</p></div>
+      <div class="say"><h3><small>Reach</small> <b>500 mm</b></h3><p>From the shoulder to the tip of the gripper.</p></div>
+      <div class="say"><h3><small>Weigh under</small> <b>2.5 kg</b></h3><p>With every motor on the arm. The base isn't counted.</p></div>
       <div class="ticks" role="group" aria-label="Jump to a target"><button type="button">Lift<i></i></button><button type="button">Move<i></i></button><button type="button">Reach<i></i></button><button type="button">Weigh<i></i></button><button class="hold" id="still" type="button"></button></div>
     </div>
   </section>
 
   <!-- THE MATH: torque calculator. Starting values are in the "value" of each slider -->
   <section class="math" id="math" aria-labelledby="mathT">
-    <div class="head"><h2 id="mathT">The math</h2><p>How hard do the motors have to work? I worked out the equations by hand and used AI to code the calculator.</p></div>
+    <div class="head"><h2 id="mathT">The math</h2><p>How hard do the motors have to work? Try it yourself. This is a simplified version of my calculator, running on equations I derived by hand. I used AI to write the code.</p></div>
     <div class="calc">
       <form id="knobs">
         <label for="kg">Weight it's lifting<output></output><input type="range" id="kg" min="0" max="1" step="0.05" value="0.5"></label>
-        <label for="l1">Upper arm length<output></output><input type="range" id="l1" min="0.15" max="0.35" step="0.01" value="0.25"></label>
-        <label for="l2">Forearm length<output></output><input type="range" id="l2" min="0.15" max="0.35" step="0.01" value="0.25"></label>
+        <label for="l1">Upper arm length<output></output><input type="range" id="l1" min="0.1" max="0.35" step="0.01" value="0.24"></label>
+        <label for="l2">Forearm length<output></output><input type="range" id="l2" min="0.1" max="0.35" step="0.01" value="0.19"></label>
+        <label for="l3">Wrist to gripper tip<output></output><input type="range" id="l3" min="0.02" max="0.15" step="0.01" value="0.07"></label>
         <label for="acc">How fast it speeds up<output></output><input type="range" id="acc" min="0" max="10" step="0.1" value="1.8"></label>
         <details><summary>Motor and arm weights</summary>
           <label for="m1">Upper arm<output></output><input type="range" id="m1" min="0" max="1" step="0.05" value="0.25"></label>
           <label for="me">Elbow motor and gearbox<output></output><input type="range" id="me" min="0" max="1" step="0.05" value="0.55"></label>
-          <label for="mf">Forearm motor<output></output><input type="range" id="mf" min="0" max="1" step="0.05" value="0.3"></label>
+          <label for="mf">Forearm motor and gearbox<output></output><input type="range" id="mf" min="0" max="1" step="0.05" value="0.45"></label>
           <label for="m2">Forearm<output></output><input type="range" id="m2" min="0" max="1" step="0.05" value="0.15"></label>
-          <label for="mw">Wrist motor and gearbox<output></output><input type="range" id="mw" min="0" max="1" step="0.05" value="0.4"></label>
+          <label for="mw">Both pancake motors and gearboxes<output></output><input type="range" id="mw" min="0" max="1" step="0.05" value="0.5"></label>
+          <label for="mg">Gripper<output></output><input type="range" id="mg" min="0" max="0.5" step="0.05" value="0.1"></label>
         </details>
         <button type="reset">Reset</button>
       </form>
@@ -245,9 +282,26 @@ h1{font-size:clamp(66px,21vw,190px)}
           <div id="sh"><h3>Shoulder</h3><b></b><div class="bar"><i></i><u></u><s></s></div><p></p></div>
           <div id="el"><h3>Elbow</h3><b></b><div class="bar"><i></i><u></u><s></s></div><p></p></div>
         </div>
+        <dl class="rest"><div><dt>Base rotation</dt><dd id="ba"></dd></div><div><dt>Forearm</dt><dd id="fo"></dd></div><div><dt>Wrist pitch</dt><dd id="wr"></dd></div><div><dt>Wrist yaw</dt><dd id="wy"></dd></div></dl>
         <p class="key"><i></i>Holding it up <u></u>Speeding it up</p>
-        <p class="small">Torque with the arm held straight out, the hardest position. Friction and gearbox losses aren't included.</p>
+        <p class="small" id="what">The motor weights include their gearboxes. Forearm roll and wrist yaw are each checked in their own hardest position. Friction and gearbox losses aren't included.</p>
       </div>
+    </div>
+    <div class="how">
+      <div class="why">
+        <div><h3>Why straight out?</h3><p>It's the hardest position. Every weight is as far from the joint as it can get. If the motors can hold the arm there, they can hold it anywhere.</p></div>
+        <div><h3>Torque holds it up</h3><p>Gravity pulls on every part, and the further out a part is, the harder it is to hold.</p></div>
+        <div><h3>Inertia resists moving</h3><p>Speeding the arm up takes extra torque: inertia times acceleration. Distance is squared here, so weight at the wrist costs the most.</p></div>
+      </div>
+      <figure>
+        <h3>Holding torque</h3>
+        <div class="eq"><span class="term lead"><b>τ<sub>shoulder</sub> =</b></span><span class="term lead"><b>9.8 (</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub></b><small>motor 3</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>2</sub>r<sub>2</sub></b><small>arm 1</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>3</sub>r<sub>3</sub></b><small>motor 4</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>4</sub>r<sub>4</sub></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>5</sub> + load) r<sub>5</sub> <span class="up">)</span></b><small>wrist motors + load</small></span></div>
+        <div class="eq"><span class="term lead"><b>τ<sub>elbow</sub> =</b></span><span class="term lead"><b>9.8 (</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>2</sub> + load) r<sub>2</sub> <span class="up">)</span></b><small>wrist motors + load</small></span></div>
+        <h3>Inertia</h3>
+        <div class="eq"><span class="term lead"><b>I<sub>base</sub> = I<sub>shoulder</sub> =</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub><sup>2</sup></b><small>motor 3</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>2</sub>r<sub>2</sub><sup>2</sup></b><small>arm 1</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>3</sub>r<sub>3</sub><sup>2</sup></b><small>motor 4</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>4</sub>r<sub>4</sub><sup>2</sup></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>5</sub> + load) r<sub>5</sub><sup>2</sup></b><small>wrist motors + load</small></span></div>
+        <div class="eq"><span class="term lead"><b>I<sub>elbow</sub> =</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub><sup>2</sup></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>2</sub> + load) r<sub>2</sub><sup>2</sup></b><small>wrist motors + load</small></span></div>
+        <figcaption>Equations derived by hand by <strong>Alex Tugui</strong>. m is mass, and r is the distance from the joint.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -267,11 +321,11 @@ h1{font-size:clamp(66px,21vw,190px)}
         <li><b>Motion</b><ul>
           <li><span><strong>Joints 1, 2 and 3</strong>Cycloidal reducers</span></li>
           <li><span><strong>Joint 4, forearm</strong>Planetary reducer</span></li>
-          <li><span><strong>Joint 5, wrist</strong>Planetary reducer</span></li>
+          <li><span><strong>Joints 5 and 6, wrist</strong>Pancake motors with planetary reducers</span></li>
         </ul></li>
       </ul></li>
       <li><b>Electronics</b><ul>
-        <li><span><strong>Motors</strong>NEMA 17 steppers</span></li>
+        <li><span><strong>Motors</strong>NEMA 17 steppers, with flat pancake ones in the wrist</span></li>
         <li><span><strong>Motor drivers</strong>One for each motor</span></li>
         <li><span><strong>Magnetic encoders</strong>Measure the real angle of each joint</span></li>
         <li><span><strong>Controller</strong>STM32 microcontroller</span></li>
@@ -279,7 +333,7 @@ h1{font-size:clamp(66px,21vw,190px)}
       </ul></li>
       <li><b class="next">Software, up next</b><ul>
         <li><span><strong>Motor control</strong>Move each joint smoothly and correct it using the encoders</span></li>
-        <li><span><strong>Inverse kinematics</strong>Turn a point in space into five joint angles</span></li>
+        <li><span><strong>Inverse kinematics</strong>Turn a point in space into six joint angles</span></li>
         <li><span><strong>Motion planning</strong>Pick up a part, move it and put it down</span></li>
       </ul></li>
     </ul></li></ul>
@@ -303,8 +357,8 @@ const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg',rig=$('#rig
 const says=[...document.querySelectorAll('.say')],names=[...document.querySelectorAll('#names li')],ticks=[...document.querySelectorAll('.ticks button:not(.hold)')],turns=[...document.querySelectorAll('#turns path')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
 const L=[240,190,70],S=1.02,X0=270,Y0=400,D=Math.PI/180; /* link lengths add up to 500 mm */
-const LEN=[2.6,6.6,13,4.8,4.8]; /* seconds each scene stays up; the five joints share the third one */
-const pins=[1,2,3,4,5].map(n=>{const g=document.createElementNS(NS,'g');g.innerHTML='<circle r="16"/><text dy=".35em">'+n+'</text>';$('#pins').append(g);return g});
+const LEN=[2.6,6.6,15.6,4.8,4.8]; /* seconds each scene stays up; the six joints share the third one */
+const pins=[1,2,3,4,5,6].map(n=>{const g=document.createElementNS(NS,'g');g.innerHTML='<circle r="16"/><text dy=".35em">'+n+'</text>';g.setAttribute('role','button');g.setAttribute('tabindex',0);g.setAttribute('aria-label','Joint '+n);$('#pins').append(g);return g});
 const reachTo=(x,y)=>{y+=L[2];const d=Math.hypot(x,y),a=Math.atan2(y,x)+Math.acos((L[0]**2+d*d-L[1]**2)/(2*L[0]*d));return[a,a-Math.PI+Math.acos((L[0]**2+L[1]**2-d*d)/(2*L[0]*L[1])),-Math.PI/2]};
 const mix=(a,b,t)=>a+(b-a)*t,soft=t=>t<0?0:t>1?1:t*t*(3-2*t),REST=[68*D,2*D,-38*D];
 let k=-1,j=0,t=0,e=0,seen=false,near=false,play=!calm;
@@ -313,16 +367,16 @@ function target(){
     const u=calm?.5:(t%6.4)/6.4*2,v=u<1?u:2-u;
     return{a:reachTo(mix(345,205,soft((v-.25)/.5)),mix(-60,150,soft(v/.38)*soft((1-v)/.38)))}}
   if(k===2){const w=calm?0:Math.sin(t*2.4),a=REST.slice(),o={a};
-    if(j===0)o.yaw=w*.8;if(j===1)a.forEach((_,i)=>a[i]+=w*14*D);if(j===2){a[1]+=w*22*D;a[2]+=w*22*D}if(j===3)o.roll=w*1.6;if(j===4)a[2]+=w*42*D;return o}
+    if(j===0)o.yaw=w*.8;if(j===1)a.forEach((_,i)=>a[i]+=w*14*D);if(j===2){a[1]+=w*22*D;a[2]+=w*22*D}if(j===3)o.roll=w*1.6;if(j===4)a[2]+=w*42*D;if(j===5)o.wy=w*1.15;return o}
   return{a:k===3?[0,0,0]:REST};
 }
-const now={a:REST.slice(),yaw:0,roll:0,cam:[400,300,760]};
+const now={a:REST.slice(),yaw:0,roll:0,wy:0,cam:[400,300,760]};
 const ln=(id,p,q)=>{for(const n of[id,id+'n']){const e=$('#'+n);e.setAttribute('x1',p[0]);e.setAttribute('y1',p[1]);e.setAttribute('x2',q[0]);e.setAttribute('y2',q[1])}};
 function pose(dt){
   const g=target(),q=calm?1:1-Math.exp(-dt*7),z=calm?1:1-Math.exp(-dt*3.2);
-  now.a=now.a.map((v,i)=>mix(v,g.a[i],q));now.yaw=mix(now.yaw,g.yaw||0,q);now.roll=mix(now.roll,g.roll||0,q);
+  now.a=now.a.map((v,i)=>mix(v,g.a[i],q));now.yaw=mix(now.yaw,g.yaw||0,q);now.roll=mix(now.roll,g.roll||0,q);now.wy=mix(now.wy,g.wy||0,q);
   const c=Math.cos(now.yaw),u=[Math.cos(now.a[1]),Math.sin(now.a[1])],r=now.a[2]-now.a[1],side=Math.sin(r)*Math.cos(now.roll);
-  const v=[Math.cos(r)*u[0]-side*u[1],Math.cos(r)*u[1]+side*u[0]]; /* the wrist swings around the forearm when it rolls */
+  const v0=[Math.cos(r)*u[0]-side*u[1],Math.cos(r)*u[1]+side*u[0]],v=v0.map(n=>n*Math.cos(now.wy)); /* the wrist swings around the forearm when it rolls */
   const P1=[L[0]*Math.cos(now.a[0]),L[0]*Math.sin(now.a[0])],P2=[P1[0]+L[1]*u[0],P1[1]+L[1]*u[1]],P3=[P2[0]+L[2]*v[0],P2[1]+L[2]*v[1]];
   const at=p=>[X0+p[0]*S*c,Y0-p[1]*S],A=at([0,0]),B=at(P1),C=at(P2),E=at(P3),M=at([P1[0]-58*u[0],P1[1]-58*u[1]]);
   ln('b1',A,B);ln('b2',B,C);ln('b3',C,at([P3[0]-26*v[0],P3[1]-26*v[1]]));
@@ -333,26 +387,37 @@ function pose(dt){
   const ya=Y0-92;
   $('#dimP').setAttribute('d','M'+X0+' '+(Y0-44)+'V'+(ya-14)+'M'+E[0]+' '+(E[1]-34)+'V'+(ya-14)+'M'+X0+' '+ya+'H'+E[0]+'M'+(X0+12)+' '+(ya-8)+'L'+X0+' '+ya+'l12 8M'+(E[0]-12)+' '+(ya-8)+'L'+E[0]+' '+ya+'l-12 8');
   const T=$('#dimT');T.setAttribute('x',(X0+E[0])/2);T.setAttribute('y',ya-24);T.textContent=Math.round(Math.hypot(...P3))+' mm';
-  const mid=[(B[0]+C[0])/2,(B[1]+C[1])/2],J=[[X0,488],A,B,mid,C];
+  const mid=[(B[0]+C[0])/2,(B[1]+C[1])/2],J=[[X0,488],A,B,mid,C,at([P2[0]+42*v0[0],P2[1]+42*v0[1]])];
   J.forEach((p,i)=>{pins[i].setAttribute('transform','translate('+p+')');pins[i].classList.toggle('on',i===j)});
-  const show=k!==2?-1:j===0?0:j===3?2:1;turns.forEach((e,i)=>e.style.opacity=i===show?1:0);
+  const show=k!==2?-1:j===0?0:j===3?2:j===5?3:1;turns.forEach((e,i)=>e.style.opacity=i===show?1:0);
   if(show===1){const d=j===1?now.a[0]:j===2?now.a[1]:Math.atan2(v[1],v[0]);turns[1].setAttribute('transform','translate('+J[j]+') rotate('+(-d/D)+') scale('+(j===4?.8:1.15)+')')}
   if(show===2)turns[2].setAttribute('transform','translate('+[mix(B[0],C[0],.74),mix(B[1],C[1],.74)]+') rotate('+(-now.a[1]/D)+')');
+  if(show===3)turns[3].setAttribute('transform','translate('+C+') rotate('+(-Math.atan2(v0[1],v0[0])/D)+')');
   /* camera: centre x, centre y, width */
   const s=small.matches,f=J[j],cam=k===0?[s?380:400,300,s?700:820]:k===1?[s?400:395,322,s?640:690]:k===2?(j<2?[395,325,s?640:690]:[mix(395,f[0],.5),mix(320,f[1],.5),s?480:530]):k===3?[s?480:478,370,s?700:760]:[s?385:380,325,s?640:680];
+  /* on wide screens the third number is the height in view, on small ones the width */
+  if(!s){const zoom=k===2&&j>1;cam[0]=k===0||k===1||k===4?395:k===3?490:zoom?mix(395,f[0],.5):395;cam[1]=k===3?392:zoom?mix(320,f[1],.55)-(j===3?26:0):322;cam[2]=k===3?300:zoom?345:430}
   now.cam=now.cam.map((v,i)=>mix(v,cam[i],z));
-  const W=rig.clientWidth||1,H=rig.clientHeight||1,cw=Math.max(now.cam[2],(s?400:560)*W/H*(k===2&&j>1?.72:1)),ch=cw*H/W;
+  const W=rig.clientWidth||1,H=rig.clientHeight||1,cw=s?Math.max(now.cam[2],400*W/H*(k===2&&j>1?.72:1)):now.cam[2]*W/H,ch=cw*H/W;
   rig.setAttribute('viewBox',[now.cam[0]-cw/2,now.cam[1]-ch/2,cw,ch].map(n=>n.toFixed(1)).join(' '));
+  /* park the joint's name beside the joint */
+  const N=$('#names');
+  if(s)N.style.left=N.style.top='';
+  else if(k===2){const o=stage.getBoundingClientRect(),R=rig.getBoundingClientRect(),px=W/cw,X=x=>R.left-o.left+(x-now.cam[0]+cw/2)*px,Yy=y=>R.top-o.top+(y-now.cam[1]+ch/2)*px;
+    const side=j<3?'left':j===3?'top':'right';N.dataset.side=side;
+    const rest=[[X0-122,440],[X0-74,Y0],[X0+L[0]*S*Math.cos(REST[0])-105,Y0-L[0]*S*Math.sin(REST[0])],[mid[0],mid[1]-58],[X0+(L[0]*Math.cos(REST[0])+L[1]*Math.cos(REST[1])+L[2])*S+38,Y0-(L[0]*Math.sin(REST[0])+L[1]*Math.sin(REST[1]))*S+22]][Math.min(j,4)];
+    N.style.left=X(rest[0])+'px';N.style.top=Yy(rest[1])+'px'}
 }
 function joint(n){j=n;t=0;names.forEach((x,i)=>x.classList.toggle('on',i===n))}
 function go(n,m=0){
-  k=n%5;t=0;e=k===2?m*LEN[2]/5+.001:0;joint(k===2?m:0);stage.className='stage s'+k;
+  k=n%5;t=0;e=k===2?m*LEN[2]/6+.001:0;joint(k===2?m:0);stage.className='stage s'+k;
   says.forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('pre',i>k)});
   ticks.forEach((b,i)=>{b.classList.toggle('on',i===k-1);b.setAttribute('aria-pressed',i===k-1);b.style.setProperty('--p',calm&&i===k-1?1:0)});
   if(calm)pose(0);
 }
 ticks.forEach((b,i)=>b.addEventListener('click',()=>go(i+1)));
 names.forEach((x,i)=>x.firstChild.addEventListener('click',()=>go(2,i)));
+pins.forEach((g,i)=>{const f=()=>go(2,i);g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
 const still=$('#still'),mk=()=>{still.innerHTML=play?'<svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>':'<svg viewBox="0 0 20 20"><path d="M6 3.5v13l10-6.5z"/></svg>';still.setAttribute('aria-label',play?'Pause the sequence':'Play the sequence')};
 still.addEventListener('click',()=>{play=!play;mk()});mk();if(calm)still.remove();
 addEventListener('resize',()=>pose(0));go(0);pose(1);
@@ -360,36 +425,37 @@ let was=0;
 function tick(n){
   if(!seen)return;const dt=Math.min(.05,(n-was)/1000);was=n;
   if(play){t+=dt;
-    if(near){e+=dt;if(e>=LEN[k])go(k+1);else if(k===2){const m=Math.min(4,Math.floor(e/LEN[2]*5));if(m!==j)joint(m)}
+    if(near){e+=dt;if(e>=LEN[k])go(k+1);else if(k===2){const m=Math.min(5,Math.floor(e/LEN[2]*6));if(m!==j)joint(m)}
       if(k)ticks[k-1].style.setProperty('--p',e/LEN[k])}}
   pose(dt);requestAnimationFrame(tick)}
 if(!calm)new IntersectionObserver(x=>{const q=x[x.length-1];near=q.intersectionRatio>.45;if(q.isIntersecting&&!seen){seen=true;was=performance.now();requestAnimationFrame(tick)}else if(!q.isIntersecting)seen=false},{threshold:[0,.45,.5]}).observe(stage);
 
 /* ---------- The math: torque = 9.8 x sum(m r) + acceleration x sum(m r^2) ---------- */
 const knobs=$('#knobs'),val=i=>+$('#'+i).value,GOALS={sh:10,el:6}; /* Nm targets from the planning board */
-function calc(){
-  const [load,l1,l2,acc,m1,me,mf,m2,mw]=['kg','l1','l2','acc','m1','me','mf','m2','mw'].map(val),tip=mw+load;
-  const solve=parts=>({hold:9.8*parts.reduce((a,[m,r])=>a+m*r,0),go:acc*parts.reduce((a,[m,r])=>a+m*r*r,0)});
-  /* each part: [mass, distance from the joint]; the forearm motor sits right at the elbow */
-  return{load,l1,l2,m1,m2,mj:me+mf,mw,sh:solve([[m1,l1/2],[me+mf,l1],[m2,l1+l2/2],[tip,l1+l2]]),el:solve([[m2,l2/2],[tip,l2]])};
+function calc(){ /* each part is [mass, distance from the joint] */
+  const [load,l1,l2,l3,acc,m1,me,mf,m2,mw,mg]=['kg','l1','l2','l3','acc','m1','me','mf','m2','mw','mg'].map(val);
+  const solve=(parts,g=9.8)=>({hold:g*parts.reduce((a,[m,r])=>a+m*r,0),go:acc*parts.reduce((a,[m,r])=>a+m*r*r,0)});
+  const hand=[[mg,l3/2],[load,l3]],past=[[m2,l2/2],[mw,l2],...hand.map(([m,r])=>[m,l2+r])],all=[[m1,l1/2],[me+mf,l1],...past.map(([m,r])=>[m,l1+r])];
+  return{load,l1,l2,l3,m1,m2,mj:me+mf,mw,mg,ba:solve(all,0),sh:solve(all),el:solve(past),fo:solve(hand),wr:solve(hand),wy:solve(hand)};
 }
 function sums(){
   knobs.querySelectorAll('input').forEach(e=>{const v=+e.value;e.style.setProperty('--f',(v-e.min)/(e.max-e.min)*100+'%');
-    e.previousElementSibling.textContent=e.id==='acc'?v.toFixed(1)+' rad/s\u00b2':e.id==='l1'||e.id==='l2'?Math.round(v*1000)+' mm':v<1?Math.round(v*1000)+' g':'1 kg'});
+    e.previousElementSibling.textContent=e.id==='acc'?v.toFixed(1)+' rad/s\u00b2':e.id[0]==='l'?Math.round(v*1000)+' mm':v<1?Math.round(v*1000)+' g':'1 kg'});
   const q=calc();
   for(const n of['sh','el']){const {hold,go}=q[n],T=hold+go,g=GOALS[n],top=g*1.6,box=$('#'+n),over=T>g;
     box.classList.toggle('over',over);box.querySelector('b').textContent=T.toFixed(1)+' Nm';
     const w=Math.min(1,T/top)/(T||1)*100;box.querySelector('i').style.width=hold*w+'%';box.querySelector('u').style.width=go*w+'%';box.querySelector('s').style.left=100/1.6+'%';
     box.querySelector('p').textContent=(over?'Over':'Within')+' my '+g+' Nm target'}
-  const x0=62,y=112,px=v=>x0+v*860,xe=px(q.l1),xt=px(q.l1+q.l2),
-    pull=(x,m,big)=>m<=0?'':`<circle cx="${x}" cy="${y}" r="${9+Math.sqrt(m)*15}" fill="#d0a95f"/><path d="M${x} ${y+30}v${26+m*58}m-7-9l7 10 7-10" fill="none" stroke="#d0a95f" stroke-width="2.5"/><text class="m" x="${x}" y="${y+80+m*58}">${Math.round(m*1000)} g</text>`,
+  for(const n of['ba','fo','wr','wy'])$('#'+n).textContent=(q[n].hold+q[n].go).toFixed(1)+' Nm';
+  const x0=62,y=112,px=v=>x0+v*740,xe=px(q.l1),xw=px(q.l1+q.l2),xt=px(q.l1+q.l2+q.l3),
+    pull=(x,m,name)=>m<=0?'':`<circle cx="${x}" cy="${y}" r="${9+Math.sqrt(m)*15}" fill="#d0a95f"/><path d="M${x} ${y+30}v${26+m*58}m-7-9l7 10 7-10" fill="none" stroke="#d0a95f" stroke-width="2.5"/><text class="m" x="${x}" y="${y+80+m*58}">${Math.round(m*1000)} g</text><text class="m w" x="${x}" y="${y+99+m*58}">${name}</text>`,
     arc=(x,T)=>`<path d="M${x-36} ${y-20}a41 41 0 0 1 72 0m-15-3l15 4 3-15" fill="none" stroke="#f5f0e4" stroke-width="${3+Math.min(5,T*.35)}"/>`;
   const z=.75+q.load*.55;
   $('#beam').innerHTML=`<path d="M22 286V${y+6}a40 40 0 0 1 80 0V286" fill="#121c36" stroke="#f5f0e4" stroke-width="3"/><path d="M0 286H760" stroke="rgba(180,189,210,.4)" stroke-width="2"/>
-    <g stroke-linecap="round"><path d="M${xe} ${y}H${xt}" stroke="#f5f0e4" stroke-width="34"/><path d="M${xe} ${y}H${xt}" stroke="#121c36" stroke-width="28"/><path d="M${x0} ${y}H${xe}" stroke="#f5f0e4" stroke-width="46"/><path d="M${x0} ${y}H${xe}" stroke="#121c36" stroke-width="40"/>
-    ${pull((x0+xe)/2,q.m1)}${pull(xe,q.mj)}${pull((xe+xt)/2,q.m2)}<circle cx="${xt}" cy="${y}" r="${9+Math.sqrt(q.mw)*15}" fill="#d0a95f"/>
-    ${q.load>0?`<g transform="translate(${xt} ${y+42}) scale(${z})"><path d="M0-22V0M-9 6v-8h18v8M-22 6h44l9 50h-62z" fill="#d0a95f" stroke="#d0a95f" stroke-width="4"/></g>`:''}
-    <text class="m" x="${xt}" y="${y+66+62*z}">${Math.round((q.load+q.mw)*1000)} g with wrist</text>${arc(x0,q.sh.hold+q.sh.go)}${arc(xe,q.el.hold+q.el.go)}</g>
+    <g stroke-linecap="round"><path d="M${xw} ${y}H${xt}" stroke="#f5f0e4" stroke-width="20"/><path d="M${xw} ${y}H${xt}" stroke="#121c36" stroke-width="14"/><path d="M${xe} ${y}H${xw}" stroke="#f5f0e4" stroke-width="34"/><path d="M${xe} ${y}H${xw}" stroke="#121c36" stroke-width="28"/><path d="M${x0} ${y}H${xe}" stroke="#f5f0e4" stroke-width="46"/><path d="M${x0} ${y}H${xe}" stroke="#121c36" stroke-width="40"/>
+    ${pull((x0+xe)/2,q.m1,'upper arm')}${pull(xe,q.mj,'2 motors + gearboxes')}${pull((xe+xw)/2,q.m2,'forearm')}${q.mw?`<circle cx="${xw}" cy="${y}" r="${9+Math.sqrt(q.mw)*13}" fill="#d0a95f"/><path d="M${xw} ${y-26}v-16" stroke="#d0a95f" stroke-width="2.5"/><text class="m" style="text-anchor:start" x="${xw-14}" y="${y-68}">${Math.round(q.mw*1000)} g</text><text class="m w" style="text-anchor:start" x="${xw-14}" y="${y-49}">2 pancake motors + gearboxes</text>`:''}
+    ${q.load>0?`<g transform="translate(${xt} ${y+34}) scale(${z})"><path d="M0-28V0M-9 6v-8h18v8M-22 6h44l9 50h-62z" fill="#d0a95f" stroke="#d0a95f" stroke-width="4"/></g><text class="m" x="${xt}" y="${y+60+60*z}">${Math.round(q.load*1000)} g load</text>`:''}
+    ${arc(x0,q.sh.hold+q.sh.go)}${arc(xe,q.el.hold+q.el.go)}</g>
     <text class="t" x="${x0+16}" y="38">${(q.sh.hold+q.sh.go).toFixed(1)} Nm</text><text class="t" x="${xe}" y="38">${(q.el.hold+q.el.go).toFixed(1)} Nm</text>`;
 }
 knobs.addEventListener('input',sums);knobs.addEventListener('submit',e=>e.preventDefault());knobs.addEventListener('reset',()=>setTimeout(sums));sums();
