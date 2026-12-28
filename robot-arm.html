@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6DOF robot arm, Alex Tugui</title>
+<meta name="description" content="A 6DOF robot arm by Alex Tugui, modelled and simulated in Autodesk Fusion. In progress.">
+<meta name="theme-color" content="#1c2a4a">
+<meta property="og:title" content="6DOF robot arm">
+<meta property="og:description" content="Modelled and simulated in Autodesk Fusion by Alex Tugui. In progress.">
+<meta property="og:url" content="https://alex-tugui.github.io/robot-arm.html">
+<meta property="og:image" content="https://alex-tugui.github.io/clips/arm.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2a4a'/%3E%3Cg fill='%23d0a95f' font-family='Georgia,serif' font-size='30'%3E%3Ctext x='7' y='42'%3EA%3C/text%3E%3Ctext x='37' y='42'%3ET%3C/text%3E%3C/g%3E%3Crect x='31' y='14' width='2.5' height='36' fill='%23d0a95f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+@view-transition{navigation:auto}
+:root{color-scheme:dark;--navy:#121c36;--card:#1c2a4a;--ivory:#f5f0e4;--mute:#b4bdd2;--gold:#d0a95f;--pad:clamp(18px,3.4vw,64px);--top:calc(44px + 2*clamp(14px,2.2vh,26px));--ease:cubic-bezier(.76,0,.18,1);--serif:"EB Garamond",Garamond,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) - 1px)}
+body{margin:0;background:var(--navy);color:var(--ivory);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* top bar */
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(14px,2.2vh,26px) var(--pad);transition:background .3s}
+header.down{background:var(--navy)}
+.mark{font:500 34px/1 var(--serif);color:var(--gold);display:flex;align-items:center;gap:9px;text-decoration:none}
+.mark i{width:2px;height:34px;background:var(--gold)}
+nav{display:flex;align-items:center;gap:clamp(2px,1vw,12px);font-size:15px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;white-space:nowrap;background:linear-gradient(var(--gold),var(--gold)) 14px 32px/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
+nav a:hover{background-size:calc(100% - 28px) 1.5px}
+nav .go,nav .go:hover{background:var(--gold);color:#141d35;font-weight:600;border-radius:4px;padding:0 20px;transition:background .2s}
+nav .go:hover{background:#e6c485}
+
+/* landing: the video's own backdrop is the page colour, so it has no edges */
+.land{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;background:var(--card);overflow:hidden;display:flex;align-items:flex-end;padding:calc(var(--top) + 10px) var(--pad) clamp(28px,6vh,68px)}
+.land video{position:absolute;z-index:-2;right:0;top:0;width:84vw;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.land::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:34%;background:linear-gradient(0deg,var(--navy),rgba(18,28,54,0))}
+h1{font:500 clamp(76px,min(11.5vw,23vh),240px)/.84 var(--serif);letter-spacing:-.035em;margin-left:-.03em}
+h1 span{display:block;white-space:nowrap;animation:up .9s .1s cubic-bezier(.16,.9,.24,1) backwards}h1 span+span{animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(40%)}}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(22px,4vh,42px);font-weight:500}
+.meta em{font:500 14px/1 Inter,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--gold);background:rgba(18,28,54,.7)}
+.hold{position:absolute;right:var(--pad);bottom:clamp(28px,6vh,68px);width:46px;height:46px;border:1px solid rgba(208,169,95,.5);border-radius:50%;background:rgba(18,28,54,.6);color:inherit;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.hold:hover{background:var(--gold);color:#141d35}.hold svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* written sections: heading left, words right */
+.part{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,72px);padding:clamp(64px,13vh,150px) var(--pad)}
+h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.03em}
+.part>div{max-width:62ch;font-size:clamp(18px,1.35vw,22px);padding-top:.5em}
+.part p+p{margin-top:1em}
+.soon{color:var(--mute)}
+.back{display:flex;align-items:center;gap:.4em;padding:clamp(34px,7vh,76px) var(--pad);background:var(--gold);color:#141d35;text-decoration:none;font:500 clamp(32px,4.6vw,80px)/1 var(--serif);letter-spacing:-.025em;transition:background .3s}
+.back:hover{background:#e6c485}.back:focus-visible{outline:3px solid #141d35;outline-offset:-10px}
+.back svg{flex:none;width:.72em;height:.72em;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .4s var(--ease)}.back:hover svg{transform:translateX(-.12em)}
+
+@media(max-width:900px),(max-aspect-ratio:1/1){
+nav a{padding:0 9px;font-size:14px;background-position:9px 32px}nav .go,nav .go:hover{padding:0 14px}
+.mark{font-size:28px}.mark i{height:28px}
+.land video{width:100%;height:auto;aspect-ratio:1.05;top:calc(var(--top) + 2vh);object-position:50% 50%;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}
+h1{font-size:clamp(66px,21vw,190px)}
+.meta{padding-right:60px}
+.part{grid-template-columns:minmax(0,1fr)}.part>div{padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="./" aria-label="Alex Tugui, home">A<i></i>T</a>
+  <nav aria-label="Links">
+    <a href="./#work">All projects</a>
+    <a class="go" href="./#hire">Work with me</a>
+  </nav>
+</header>
+
+<main>
+  <section class="land">
+    <video id="loop" muted loop playsinline autoplay preload="auto" poster="clips/arm.jpg" src="clips/arm.mp4" aria-label="The robot arm model swinging through its range of motion in Fusion"></video>
+    <div>
+      <h1 aria-label="6DOF robot arm"><span>6DOF</span><span>robot arm</span></h1>
+      <p class="meta"><em>In progress</em> Simulation model, made in Autodesk Fusion</p>
+    </div>
+    <button class="hold" id="hold" type="button"></button>
+  </section>
+
+  <!-- THE GOAL: replace the line below with your own words. One <p>...</p> per paragraph. -->
+  <section class="part" id="goal">
+    <h2>The goal</h2>
+    <div>
+      <p class="soon">Write-up coming soon.</p>
+    </div>
+  </section>
+</main>
+
+<a class="back" href="./#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M10 4l-8 8 8 8"/></svg>Back to my projects</a>
+
+<script>
+{
+const v=document.getElementById('loop'),b=document.getElementById('hold'),h=document.querySelector('header');
+const mark=()=>{b.innerHTML=v.paused?'<svg viewBox="0 0 20 20"><path d="M6 3.5v13l10-6.500z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>';b.setAttribute('aria-label',v.paused?'Play video':'Pause video')};
+v.addEventListener('play',mark);v.addEventListener('pause',mark);
+b.addEventListener('click',()=>{if(v.paused){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+mark();
+const down=()=>h.classList.toggle('down',scrollY>30);addEventListener('scroll',down,{passive:true});down();
+}
+</script>
+</body>
+</html>

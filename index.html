@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
+@view-transition{navigation:auto}
 :root{color-scheme:dark;--navy:#121c36;--card:#1c2a4a;--ivory:#f5f0e4;--mute:#b4bdd2;--gold:#d0a95f;--line:rgba(208,169,95,.28);--pad:clamp(18px,3.4vw,64px);--ease:cubic-bezier(.76,0,.18,1);--serif:"EB Garamond",Garamond,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(44px + 2*clamp(14px,2.2vh,26px) - 1px)}
@@ -100,6 +101,8 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/1 var(--serif);letter-spacing:-.03
 h3{font:500 clamp(28px,min(2.9vw,6vh),58px)/1.02 var(--serif);letter-spacing:-.015em;margin:12px 0 0;text-wrap:balance}
 #robot-arm h3{white-space:nowrap}
 .slabs em{display:inline-block;font:500 14px/1 Inter,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--gold);background:rgba(18,28,54,.72)}
+.slabs em.more{margin-left:8px;background:none;border-color:transparent;padding:8px 2px;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.cover{position:absolute;inset:0;z-index:2}.cover:focus-visible{outline:none;box-shadow:inset 0 0 0 6px var(--gold)}
 .slabs em.done{background:var(--gold);color:#141d35;font-weight:600}
 @media(hover:hover){.slabs article:hover{flex-grow:1.28}.slabs article:hover img{transform:scale(1.05)}}
 
@@ -170,6 +173,7 @@ h1{white-space:nowrap}
 .slabs article+article{margin:calc(var(--cut) - var(--s)) 0 0}
 .slabs article>div,.slabs article:first-child>div,.slabs article:last-child>div{left:var(--pad);right:20vw;bottom:calc(var(--s)*.42 + 10px)}
 h3{font-size:clamp(30px,8.4vw,60px)}
+#robot-arm img{object-position:50% 0!important}
 }
 @media(max-width:560px){.facts{column-gap:14px;font-size:14px}.facts ul{gap:5px}.facts li{padding:4px 9px;font-size:13px}.pick span{font-size:13px;line-height:1.35}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.open{display:none}.screen{transform:none}}
@@ -213,7 +217,7 @@ h3{font-size:clamp(30px,8.4vw,60px)}
   </main>
 
   <div class="picks" role="group" aria-label="Choose a project clip">
-    <div class="pick"><i></i><button type="button"><strong>Cycloidal drive</strong><span>3D printed gearbox for a robot arm</span></button><a href="#work" aria-label="See more about Cycloidal drive">See more</a></div>
+    <div class="pick"><i></i><button type="button"><strong>Cycloidal drive</strong><span>3D printed gearbox for a robot arm</span></button><a href="robot-arm.html" aria-label="See more about Cycloidal drive">See more</a></div>
     <div class="pick"><i></i><button type="button"><strong>Rabbit Season</strong><span>Roblox game, in development</span></button><a href="#work" aria-label="See more about Rabbit Season">See more</a></div>
     <div class="pick"><i></i><button type="button"><strong>Autonomous robot</strong><span>Follows a line on its own</span></button><a href="#work" aria-label="See more about Autonomous robot">See more</a></div>
     <div class="tools">
@@ -228,7 +232,7 @@ h3{font-size:clamp(30px,8.4vw,60px)}
   <h2 id="workT">My big projects</h2>
   <div class="slabs">
     <article id="rabbit-season"><img src="clips/project-1.jpg?v=1" alt="" style="object-position:52% 50%"><div><em>In progress</em><h3>Rabbit Season</h3></div></article>
-    <article id="robot-arm"><img src="clips/project-2.jpg?v=1" alt="" style="object-position:50% 45%"><div><em>In progress</em><h3>6DOF robot arm</h3></div></article>
+    <article id="robot-arm"><img src="clips/project-2.jpg?v=2" alt="" style="object-position:50% 40%"><a class="cover" href="robot-arm.html" aria-label="Open 6DOF robot arm"></a><div><em>In progress</em><em class="more" aria-hidden="true">See more</em><h3>6DOF robot arm</h3></div></article>
     <article id="autonomous-robot"><img src="clips/project-3.jpg?v=1" alt="" style="object-position:70% 40%"><div><em class="done">Completed</em><h3>Autonomous ping pong launcher</h3></div></article>
   </div>
 </section>
@@ -394,6 +398,7 @@ $('#askF').addEventListener('submit',e=>e.preventDefault());
 all('[data-ask]').forEach(b=>b.addEventListener('click',()=>{
   $('[name=kind][value='+b.dataset.ask+']').checked=true;ownSubject=false;sync();
   $('#askT').textContent=b.dataset.ask==='resume'?'Get my resume':'Work with me';ask.showModal()}));
+if(location.hash==='#hire')$('nav .go').click();
 $('#shut').addEventListener('click',()=>ask.close());
 ask.addEventListener('click',e=>{if(e.target===ask){const q=ask.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)ask.close()}});
 const cp=$('#viaCopy');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('To: '+TO+'\nSubject: '+subj.value+'\n\n'+body());cp.textContent='Copied'}catch(e){cp.textContent='Copy blocked'}setTimeout(()=>cp.textContent='Copy message',2200)});
