@@ -98,11 +98,11 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.
 .calc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,96px);margin-top:clamp(24px,4.5vh,52px)}
 .calc label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;font-weight:500;font-size:17px;padding:8px 0}
 .calc output{font:500 27px/1 var(--serif);color:var(--gold)}
-.calc input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:none;cursor:pointer}
-.calc input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--f,50%),rgba(245,240,228,.25) var(--f,50%))}
-.calc input::-moz-range-track{height:4px;border-radius:2px;background:rgba(245,240,228,.25)}.calc input::-moz-range-progress{height:4px;border-radius:2px;background:var(--gold)}
-.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--ivory);border:4px solid var(--gold)}
-.calc input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ivory);border:4px solid var(--gold)}
+:is(.calc,.toy) input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:none;cursor:pointer}
+:is(.calc,.toy) input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--f,50%),rgba(245,240,228,.25) var(--f,50%))}
+:is(.calc,.toy) input::-moz-range-track{height:4px;border-radius:2px;background:rgba(245,240,228,.25)}:is(.calc,.toy) input::-moz-range-progress{height:4px;border-radius:2px;background:var(--gold)}
+:is(.calc,.toy) input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--ivory);border:4px solid var(--gold)}
+:is(.calc,.toy) input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ivory);border:4px solid var(--gold)}
 .calc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--mute);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;list-style:none}.calc summary::-webkit-details-marker{display:none}
 .calc button{min-height:44px;margin-top:10px;padding:0 20px;border:1px solid var(--gold);border-radius:4px;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}.calc button:hover{background:rgba(208,169,95,.16)}
 #beam{display:block;width:100%;height:auto;overflow:visible}
@@ -158,6 +158,35 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.
 .ready.go .tree ul::before,.ready.go .tree li::before,.ready.go .tree li::after{transform:none;transition:transform .5s var(--ease)}
 .ready.go .tree ul ul::before,.ready.go .tree ul ul>li::before,.ready.go .tree ul ul>li::after{transition-delay:.35s}
 .ready.go .tree ul ul ul::before,.ready.go .tree ul ul ul>li::before,.ready.go .tree ul ul ul>li::after{transition-delay:.7s}
+/* what I've built */
+.built{background:var(--card);padding:clamp(56px,10vh,116px) var(--pad) clamp(60px,11vh,130px)}
+.build{margin-top:clamp(36px,7vh,76px)}
+.built h3{margin:0;font:500 clamp(36px,3.6vw,64px)/1 var(--serif);letter-spacing:-.02em}
+.lead2{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:14px clamp(28px,5vw,96px);align-items:baseline;padding-top:clamp(18px,3vh,30px);border-top:2px solid var(--gold)}
+.lead2 h3{color:var(--gold);font-size:clamp(46px,5vw,88px)}.lead2 p{font-size:clamp(18px,1.6vw,26px);line-height:1.45;max-width:46ch}
+.built figure{margin:0}.built figcaption{color:var(--mute);font-size:clamp(16px,1.15vw,19px);line-height:1.5;margin-top:14px;max-width:52ch}.built figcaption strong,.fix strong,.by strong{color:var(--ivory);font-weight:600}
+.flow{margin-top:clamp(26px,5vh,52px);background:var(--navy);border-radius:6px;padding:clamp(20px,3.4vh,36px) clamp(16px,2.4vw,40px) clamp(16px,2.6vh,28px)}
+.told{text-align:center;min-height:6.4em}.told h4{margin:0;font:500 clamp(32px,3.4vw,60px)/1.05 var(--serif);letter-spacing:-.02em}.told p{color:var(--mute);font-size:clamp(17px,1.35vw,22px);margin-top:8px}
+#wire{display:block;width:100%;height:clamp(340px,58vh,640px);cursor:grab;touch-action:pan-y}#wire:active{cursor:grabbing}
+.flow .ticks{position:static;margin-top:10px}
+.pair,.real{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,48px);margin-top:clamp(28px,5vh,56px)}
+.clip{position:relative;overflow:hidden;border-radius:6px;background:var(--navy)}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}.pair .clip,.toy{aspect-ratio:1190/790}.real .clip{aspect-ratio:.9}
+.clip .hold{right:14px;bottom:14px}
+.toy{background:var(--navy);border-radius:6px;padding:clamp(10px,1.4vw,24px) clamp(14px,2vw,32px);display:flex;flex-direction:column;justify-content:space-between}
+.toy svg{flex:1;min-height:0;width:100%}
+.toy label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;font-weight:500;font-size:17px}.toy output{font:500 27px/1 var(--serif);color:var(--gold)}
+.sheet{margin-top:clamp(36px,7vh,76px);padding:clamp(22px,3vw,52px);background:var(--navy);border-radius:6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3.4vw,64px);margin-top:clamp(22px,4vh,42px)}
+.steps h4{margin:0;font:600 17px/1.3 Inter,sans-serif;color:var(--gold)}
+.steps .f{display:flex;flex-wrap:wrap;align-items:center;gap:6px .4em;font:500 clamp(22px,1.75vw,32px)/1.2 var(--serif);margin:16px 0}.steps .f b{font-weight:500;color:var(--gold);white-space:nowrap}
+.frac{display:inline-grid;text-align:center;white-space:nowrap;font-size:.86em}.frac span+span{border-top:1.5px solid currentColor;padding-top:2px;margin-top:2px}
+.steps p:last-child,.by{color:var(--mute);font-size:clamp(16px,1.1vw,18px)}
+.by{margin-top:clamp(24px,4vh,40px)!important;padding-top:16px;border-top:1px solid rgba(245,240,228,.18)}
+.fix{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,96px);align-items:center;margin-top:clamp(36px,7vh,76px)}
+.fix p{font-size:clamp(17px,1.35vw,22px);max-width:50ch;margin-top:16px;color:var(--mute)}
+#twist{width:100%;max-height:340px}#twist text{fill:var(--mute);font:500 15px Inter,sans-serif}
+
 .back{display:flex;align-items:center;gap:.4em;padding:clamp(34px,7vh,76px) var(--pad);background:var(--gold);color:#141d35;text-decoration:none;font:500 clamp(32px,4.6vw,80px)/1 var(--serif);letter-spacing:-.025em;transition:background .3s}
 .back:hover{background:#e6c485}.back:focus-visible{outline:3px solid #141d35;outline-offset:-10px}
 .back svg{flex:none;width:.72em;height:.72em;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .4s var(--ease)}.back:hover svg{transform:translateX(-.12em)}
@@ -175,6 +204,7 @@ h1{font-size:clamp(66px,21vw,190px)}
 .say p{margin-top:6px;max-width:32ch}
 .s0 .say{justify-content:center}
 #names{display:grid;margin-top:14px}#names li,#names li:hover{grid-area:1/1;display:block;opacity:0;visibility:hidden}#names .on,#names .on:hover{opacity:1;visibility:visible}#names button{font-size:clamp(32px,8.6vw,60px);line-height:1.1}#names span{display:block;font-size:17px;margin-top:4px}
+.lead2,.pair,.steps,.fix{grid-template-columns:minmax(0,1fr)}
 .calc{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.out{order:-1}#beam .m,#beam .t{display:none}
 .tree{--g:16px}.tree li{display:block}
 .tree ul{padding-left:0;margin-left:16px}.tree ul::before{display:none}
@@ -183,6 +213,7 @@ h1{font-size:clamp(66px,21vw,190px)}
 .tree b{display:inline-block}.tree span strong{display:block}.tree span{display:block;padding-left:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:560px){.real{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.rest{grid-template-columns:1fr 1fr}}
 /* wide screens: headline above a centred arm, joint names beside the joint */
 @media(min-width:901px) and (min-aspect-ratio:1001/1000){
@@ -348,6 +379,44 @@ h1{font-size:clamp(66px,21vw,190px)}
       </ul></li>
     </ul></li></ul>
   </section>
+
+  <!-- WHAT I'VE BUILT: one <article class="build"> per part -->
+  <section class="built" id="built" aria-labelledby="builtT">
+    <div class="head"><h2 id="builtT">What I've built so far</h2></div>
+    <article class="build" id="gripper">
+      <div class="lead2"><h3>Gripper</h3><p>One servo turns one gear. The gear drives two racks in opposite directions, so both jaws always open and close together.</p></div>
+      <div class="flow" id="flow">
+        <div class="told" id="told" aria-live="off"></div>
+        <canvas id="wire" role="img" aria-label="Line drawing of the gripper coming together and closing its jaws. Drag to turn it."></canvas>
+        <div class="ticks" role="group" aria-label="Choose a step"><button type="button">Parts<i></i></button><button type="button">Gear<i></i></button><button type="button">Racks<i></i></button><button type="button">Jaws<i></i></button><button class="hold" id="flowHold" type="button"></button></div>
+      </div>
+      <div class="pair">
+        <figure><div class="clip"><video class="v" muted loop playsinline preload="none" poster="clips/grip-cad.jpg" src="clips/grip-cad.mp4" aria-label="The gripper model in CAD, with the gear and both racks moving"></video><button class="hold" type="button" aria-label="Pause video"></button></div><figcaption><strong>The design.</strong> My CAD model, with the lid see-through.</figcaption></figure>
+        <figure>
+          <div class="toy"><svg id="rack" viewBox="24 38 512 288" role="img" aria-label="The gear turning and sliding both jaws"></svg>
+          <label for="gap">Jaw opening<output id="gapO"></output><input type="range" id="gap" min="0" max="40" step="0.5" value="40"></label></div>
+          <figcaption><strong>Try it.</strong> <span id="gapT"></span></figcaption>
+        </figure>
+      </div>
+      <div class="real">
+        <figure><div class="clip"><video class="v" muted loop playsinline preload="none" poster="clips/grip-pick.jpg" src="clips/grip-pick.mp4" aria-label="The real gripper picking up a green 3D printed scraper"></video><button class="hold" type="button" aria-label="Pause video"></button></div><figcaption><strong>It picks things up.</strong> Lifting a scraper I 3D printed.</figcaption></figure>
+        <figure><div class="clip"><video class="v" muted loop playsinline preload="none" poster="clips/grip-hold.jpg" src="clips/grip-hold.mp4" aria-label="A hand squeezing the jaws, which stay open"></video><button class="hold" type="button" aria-label="Pause video"></button></div><figcaption><strong>It doesn't give.</strong> The servo is holding the jaws open. I tried to force them shut by hand and couldn't.</figcaption></figure>
+      </div>
+      <div class="sheet">
+        <h3>How I sized it</h3>
+        <div class="steps">
+          <div><h4>How hard to squeeze</h4><p class="f">F = <span class="frac"><span>W</span><span>2μ</span></span> = <span class="frac"><span>0.3 kg × 9.81</span><span>2 × 0.25</span></span> ≈ <b>6 N</b></p><p>The force each jaw needs so friction can hold a 300 g object, with a friction coefficient of 0.25.</p></div>
+          <div><h4>How big the gear is</h4><p class="f">r = <span class="frac"><span>s</span><span>θ</span></span> = <span class="frac"><span>20 mm</span><span>2π / 3</span></span> ≈ <b>9.5 mm</b></p><p>Each jaw slides 20 mm while the servo turns 120 degrees. That opens the jaws 40 mm.</p></div>
+          <div><h4>How many teeth</h4><p class="f">z = <span class="frac"><span>d</span><span>m</span></span> = <span class="frac"><span>19 mm</span><span>1 mm</span></span> = <b>19 teeth</b></p><p>The gear's diameter divided by its module, which is the size of each tooth.</p></div>
+        </div>
+        <p class="by">Calculated by hand by <strong>Alex Tugui</strong>. Motor: MG996R servo.</p>
+      </div>
+      <div class="fix">
+        <svg id="twist" viewBox="0 0 420 300" role="img" aria-label="A jaw pad twisting around its single screw"></svg>
+        <div><h3>What went wrong</h3><p>Each jaw pad is held to its rack by a single screw, with nothing supporting it where the force pushes. Under load, the pad twists and warps.</p><p><strong>Next version:</strong> redesign how the pad and rack fit together so the pad can't turn.</p></div>
+      </div>
+    </article>
+  </section>
 </main>
 
 <a class="back" href="./#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M10 4l-8 8 8 8"/></svg>Back to my projects</a>
@@ -364,7 +433,7 @@ const down=()=>h.classList.toggle('down',scrollY>30);addEventListener('scroll',d
 
 /* ---------- The goal: a side view of the arm, drawn from its joint angles ---------- */
 const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg',rig=$('#rig'),goal=$('#goal'),stage=$('#stage');
-const says=[...document.querySelectorAll('.say')],names=[...document.querySelectorAll('#names li')],ticks=[...document.querySelectorAll('.ticks button:not(.hold)')],turns=[...document.querySelectorAll('#turns path')];
+const says=[...document.querySelectorAll('.say')],names=[...document.querySelectorAll('#names li')],ticks=[...document.querySelectorAll('#stage .ticks button:not(.hold)')],turns=[...document.querySelectorAll('#turns path')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
 const L=[240,190,70],S=1.02,X0=270,Y0=400,D=Math.PI/180; /* link lengths add up to 500 mm */
 const LEN=[2.6,6.6,15.6,4.8,4.8]; /* seconds each scene stays up; the six joints share the third one */
@@ -472,6 +541,112 @@ knobs.addEventListener('input',sums);knobs.addEventListener('submit',e=>e.preven
 
 /* ---------- The plan: the branches draw themselves in ---------- */
 const plan=$('#plan');if(!calm){plan.classList.add('ready');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){plan.classList.add('go');o.disconnect()}},{threshold:.2}).observe(plan)}
+
+/* ---------- Gripper: videos play only while they are on screen ---------- */
+const PA='<svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>',PL='<svg viewBox="0 0 20 20"><path d="M6 3.5v13l10-6.5z"/></svg>';
+document.querySelectorAll('.clip').forEach(c=>{const m=c.querySelector('video'),bt=c.querySelector('.hold');let off=calm;
+  const icon=()=>{bt.innerHTML=m.paused?PL:PA;bt.setAttribute('aria-label',m.paused?'Play video':'Pause video')},go2=()=>{const q=m.play();if(q)q.catch(()=>{})};
+  m.addEventListener('play',icon);m.addEventListener('pause',icon);icon();
+  bt.addEventListener('click',()=>{off=!m.paused;off?m.pause():go2()});
+  new IntersectionObserver(x=>{x[x.length-1].isIntersecting?off||go2():m.pause()},{threshold:.25}).observe(c)});
+
+/* ---------- Gripper: working rack and pinion, drawn at 5.4 units per mm from the real sizes ---------- */
+const K=5.4,R=9.5,CX=280,CY=182,gap=$('#gap');let touched=calm;
+const gear=(()=>{let d='';for(let i=0;i<19;i++){const a=i/19*2*Math.PI-Math.PI/2;for(const [q,w] of [[R-1.25,-.115],[R+1,-.045],[R+1,.045],[R-1.25,.115]])d+=(d?'L':'M')+(q*K*Math.cos(a+w)).toFixed(1)+' '+(q*K*Math.sin(a+w)).toFixed(1)}return d+'Z'})();
+const strip=(x0,x1,odd)=>{const P=Math.PI;let d='M'+x0*K+' '+(-6.5*K)+'V'+(-1.25*K);for(let n=Math.ceil((x0+1)/P-odd);;n++){const c=(n+odd)*P;if(c>x1-1)break;d+=[[-1.25,-1.25],[-.45,1],[.45,1],[1.25,-1.25]].map(([a,b])=>'L'+((c+a)*K).toFixed(1)+' '+b*K).join('')}return d+'L'+x1*K+' '+(-1.25*K)+'V'+(-6.5*K)+'Z'};
+$('#rack').innerHTML=`<rect x="28" y="42" width="504" height="280" rx="16" fill="#1c2a4a" stroke="#f5f0e4" stroke-width="3"/>
+  <g id="rk1"><path d="${strip(-26,13,.5)}" fill="#8b7445" stroke="#d0a95f" stroke-width="2"/></g><g id="rk2"><path d="${strip(-26,13,0)}" transform="rotate(180)" fill="#8b7445" stroke="#d0a95f" stroke-width="2"/></g>
+  <g id="gr"><path d="${gear}" fill="#d0a95f"/><circle r="13" fill="#121c36"/><path d="M0-22V-36" stroke="#121c36" stroke-width="5" stroke-linecap="round"/></g>
+  <g fill="#f5f0e4" fill-opacity=".3" stroke="#f5f0e4" stroke-width="3"><rect id="jR" y="${CY-88}" width="${13*K}" height="176" rx="6"/><rect id="jL" y="${CY-88}" width="${13*K}" height="176" rx="6"/></g>`;
+function jaws(mm){const o=mm/2,x=o*K; /* each jaw moves half the opening */
+  $('#rk1').setAttribute('transform',`translate(${CX+x} ${CY-R*K})`);$('#rk2').setAttribute('transform',`translate(${CX-x} ${CY+R*K})`);
+  $('#gr').setAttribute('transform',`translate(${CX} ${CY}) rotate(${o/R/D})`);$('#jR').setAttribute('x',CX+x);$('#jL').setAttribute('x',CX-x-13*K);
+  gap.style.setProperty('--f',mm/40*100+'%');$('#gapO').textContent=mm.toFixed(0)+' mm';$('#gapT').textContent=`The gear has turned ${Math.round(o/R/D)} degrees, and each jaw has moved ${o.toFixed(0)} mm.`}
+gap.addEventListener('input',()=>{touched=true;jaws(+gap.value)});jaws(40);
+
+/* ---------- Gripper: why the pad twists ---------- */
+const twist=a=>{$('#twist').innerHTML=`<rect x="24" y="196" width="250" height="52" rx="5" fill="#8b7445" stroke="#d0a95f" stroke-width="2.500"/><text x="34" y="276">rack</text>
+  <rect x="150" y="54" width="62" height="182" rx="6" fill="none" stroke="#b4bdd2" stroke-width="2" stroke-dasharray="6 7"/>
+  <g transform="rotate(${a} 181 222)"><rect x="150" y="54" width="62" height="182" rx="6" fill="#f5f0e4"/><text x="181" y="128" text-anchor="middle" style="fill:#121c36;font-weight:600">pad</text><circle cx="181" cy="222" r="10" fill="#121c36"/><path d="M175 222h12M181 216v12" stroke="#d0a95f" stroke-width="2.5"/></g>
+  <path d="M${72+a*2.700} 76h62m-14-10l14 10-14 10" fill="none" stroke="#ff9d8a" stroke-width="${3+a*.18}" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="52" style="fill:#ff9d8a">force</text><path d="M196 226l94 26" stroke="#b4bdd2" stroke-width="1.5"/><text x="296" y="258">only one screw</text>`};
+twist(9);
+if(!calm){const live=new Set(),io=new IntersectionObserver(x=>x.forEach(q=>q.isIntersecting?live.add(q.target.id):live.delete(q.target.id)));io.observe($('#rack'));io.observe($('#twist'));
+  let on2=0;const step=n=>{if(live.has('rack')&&!touched){const mm=20+20*Math.cos(n/1100);gap.value=mm;jaws(mm)}if(live.has('twist'))twist(7-7*Math.cos(n/650));requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* ---------- Gripper: line drawing in 3D. Sizes in mm, taken from the CAD: x along the jaws, y across, z up, gear at 0,0 ---------- */
+{
+const wire=$('#wire'),w2=wire.getContext('2d'),fb=[...document.querySelectorAll('#flow .ticks button:not(.hold)')],fh=$('#flowHold');
+const SAY=[['The parts','One servo, one gear, two racks and two jaw pads, in a closed housing.'],['The servo turns the gear','The gear sits right on the servo, in the middle of the housing.'],['The gear slides two racks','They sit on opposite sides, so they always move in opposite directions.'],['The jaws close together','Each rack carries one jaw pad, so the object stays centred.']],FL=[5.6,4.6,4.8,6.4];
+const rect=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]];
+const cog=[];for(let i=0;i<19;i++){const a=i/19*2*Math.PI+Math.PI/2;for(const [q,w] of [[8.25,-.115],[10.5,-.045],[10.5,.045],[8.25,.115]])cog.push([q*Math.cos(a+w),q*Math.sin(a+w)])}
+const rk=(x0,x1)=>{const P=[[x0,8.25]];for(let n=Math.ceil((x0+1.2)/Math.PI-.5);(n+.5)*Math.PI<x1-1.2;n++){const c=(n+.5)*Math.PI;P.push([c-1.25,10.75],[c-.45,8.5],[c+.45,8.5],[c+1.25,10.75])}P[0]=[x0,10.75];P.push([x1,10.75],[x1,21],[x0,21]);return P};
+const RACK=rk(-24,13),SHELL=[[-36,-25],[41,-25],[41,25],[-36,25],[-36,9],[-43,9],[-43,-9],[-36,-9]],PAD=[[-20,17],[14.5,17],[14.5,26],[19.5,26],[19.5,35],[17.5,37.5],[-18,37.5],[-20,35]];
+const GOLD=[208,169,95],IVO=[245,240,228],tone=(h,a)=>'rgba('+IVO.map((v,i)=>Math.round(mix(v,GOLD[i],h)))+','+a+')';
+let fk=0,ft=0,fplay=!calm,fon=false,drag=0,grab=null;
+const st={e:1,open:40,lid:1,body:1,gear:0,rack:0,jaw:0,zoom:0,pads:1,obj:0,elev:.62};
+const WANT=[{e:1,lid:1,body:1,gear:0,rack:0,jaw:0,zoom:0,pads:1,obj:0,elev:.5},{e:0,lid:0,body:.45,gear:1,rack:0,jaw:0,zoom:1,pads:0,obj:0,elev:.86},{e:0,lid:0,body:.45,gear:.35,rack:1,jaw:0,zoom:1,pads:0,obj:0,elev:.86},{e:0,lid:1,body:1,gear:0,rack:0,jaw:1,zoom:.8,pads:1,obj:1,elev:.56}];
+function paint(){
+  const dpr=Math.min(devicePixelRatio||1,2),W=wire.clientWidth,H=wire.clientHeight;if(!W)return;
+  if(wire.width!==Math.round(W*dpr)||wire.height!==Math.round(H*dpr)){wire.width=Math.round(W*dpr);wire.height=Math.round(H*dpr)}
+  w2.setTransform(dpr,0,0,dpr,0,0);w2.clearRect(0,0,W,H);w2.lineJoin='round';
+  const yaw=-.5+(calm?0:.16*Math.sin(ft*.5+fk))+drag,cy=Math.cos(yaw),sy=Math.sin(yaw),ce=Math.cos(st.elev),se=Math.sin(st.elev);
+  const narrow=W<560,k=Math.min(mix(H/216,H/92,st.zoom),W/mix(narrow?150:170,102,st.zoom)),ox=W/2-(narrow?W*.1*st.e:0),oy=H*mix(.56,.5,st.zoom)+mix(0,k*4,st.zoom);
+  const far=(x,y)=>x*sy+y*cy,P=(x,y,z)=>[ox+(x*cy-y*sy)*k,oy-(z*ce+far(x,y)*se)*k];
+  const face=(pts,fill,line,lw)=>{w2.beginPath();pts.forEach((p,i)=>i?w2.lineTo(...p):w2.moveTo(...p));w2.closePath();if(fill){w2.fillStyle=fill;w2.fill()}if(line){w2.strokeStyle=line;w2.lineWidth=lw||1.7;w2.stroke()}};
+  /* prism: a flat shape pushed along z (or x). Faces pointing away are skipped, far ones are drawn first */
+  const prism=(poly,a,b,o)=>{const alongX=o.x,off=o.at||[0,0,0],T=(u,v,q)=>alongX?P(q+off[0],u+off[1],v+off[2]):P(u+off[0],v+off[1],q+off[2]),al=o.a===undefined?1:o.a;if(al<.02)return;
+    const line=tone(o.h||0,al*(o.dim||1)),fill='rgba('+(o.h>.5?'62,60,58':'28,42,74')+','+al*(o.f===undefined?.96:o.f)+')',S=[];
+    poly.forEach((p,i)=>{const n=poly[(i+1)%poly.length],d1=n[0]-p[0],d2=n[1]-p[1],nx=alongX?0:d2,ny=alongX?d2:-d1,nz=alongX?-d1:0,toward=-far(nx,ny)*ce+nz*se;
+      if(toward>1e-6)S.push([alongX?far(0,(p[0]+n[0])/2)*ce-(p[1]+n[1])/2*se:far((p[0]+n[0])/2,(p[1]+n[1])/2),[T(p[0],p[1],a),T(n[0],n[1],a),T(n[0],n[1],b),T(p[0],p[1],b)]])});
+    S.sort((m,n)=>n[0]-m[0]).forEach(q=>face(q[1],fill,line));
+    const cap=alongX?(-far(1,0)*ce>0?b:a):b;if(!o.noCap)face(poly.map(p=>T(p[0],p[1],cap)),fill,line)};
+  const e=st.e,mid=e*24,up=e*54,pads=e*82,drop=-e*30,shift=st.open/2,turn=shift/9.5,b=st.body;
+  /* servo and the side block with its hole */
+  [()=>{prism(rect(-39,16,-10,10),-9+drop,-6+drop,{a:b});prism(rect(-32,9,-10,10),-38+drop,0+drop,{a:b})},
+   ()=>{prism(rect(-30,9,-23,-10),-27,0,{a:b});if(-far(0,-1)*ce>0){const c=[];for(let i=0;i<28;i++){const a=i/28*2*Math.PI;c.push(P(-10.5+4.6*Math.cos(a),-23,-14+4.6*Math.sin(a)))}face(c,'rgba(18,28,54,'+b+')',tone(0,b))}}]
+   .forEach(f=>f());
+  /* tray, then what is inside it */
+  const inner=[[-33.3,-21.5],[31.4,-21.5],[31.4,21.5],[-33.3,21.5]],HOLES=[[36.3,-17],[36.3,0],[36.3,17],[-39.3,0]];
+  const drill=(z,a)=>HOLES.forEach(([x,y])=>{const c=[];for(let i=0;i<14;i++){const q=i/14*2*Math.PI;c.push(P(x+1.7*Math.cos(q),y+1.7*Math.sin(q),z))}face(c,'rgba(18,28,54,'+a+')',tone(0,a),1.2)});
+  const floor=()=>{prism(SHELL,0,13,{a:b,noCap:true,f:.96});face(inner.map(p=>P(p[0],p[1],2)),'rgba(18,28,54,'+(.9)+')',tone(0,b*.5),1.1);
+    face(rect(-32,8.6,-10,10).map(p=>P(p[0],p[1],2)),'rgba(11,18,38,.95)',tone(0,b*.6),1.1); /* window the servo sits in */
+    inner.forEach((p,i)=>{const n=inner[(i+1)%4],nx=n[1]-p[1],ny=-(n[0]-p[0]);if(far(nx,ny)>0)face([P(p[0],p[1],2),P(n[0],n[1],2),P(n[0],n[1],13),P(p[0],p[1],13)],'rgba(22,33,63,.95)',tone(0,b*.5),1.1)})};
+  const rim=()=>{const A=SHELL.map(p=>P(p[0],p[1],13)),B=inner.map(p=>P(p[0],p[1],13));w2.beginPath();for(const L2 of[A,B]){L2.forEach((p,i)=>i?w2.lineTo(...p):w2.moveTo(...p));w2.closePath()}w2.fillStyle='rgba(28,42,74,.97)';w2.fill('evenodd');w2.strokeStyle=tone(0,b);w2.lineWidth=1.7;w2.stroke();drill(13,b);prism(SHELL,0,13,{a:b,noCap:true,f:.97})};
+  const flip=q=>q.map(p=>[-p[0],-p[1]]),slide=(q,d)=>q.map(p=>[p[0]+d,p[1]]);
+  const R1=slide(slide(RACK,0),shift),R2=slide(flip(RACK),-shift);
+  const ca=Math.cos(-turn),sa=Math.sin(-turn),G=cog.map(p=>[p[0]*ca-p[1]*sa,p[0]*sa+p[1]*ca]);
+  const inside=()=>[[far(0,16),()=>prism(R1,2+mid,12+mid,{h:st.rack})],[far(0,0),()=>{prism(G,2+mid,12+mid,{h:st.gear});const c=[];for(let i=0;i<20;i++){const a=i/20*2*Math.PI;c.push(P(2.6*Math.cos(a),2.6*Math.sin(a),12+mid))}face(c,'#121c36',tone(st.gear,1));
+      w2.beginPath();w2.moveTo(...P(4*Math.sin(turn),4*Math.cos(turn),12+mid));w2.lineTo(...P(7*Math.sin(turn),7*Math.cos(turn),12+mid));w2.strokeStyle=tone(st.gear,1);w2.lineWidth=3;w2.stroke()}],[far(0,-16),()=>prism(R2,2+mid,12+mid,{h:st.rack})]].sort((m,n)=>n[0]-m[0]).forEach(q=>q[1]());
+  const tabs=[[shift,14.5,20.5],[-shift-13,-20.5,-14.5]],tab=t=>prism(rect(t[0],t[0]+13,t[1],t[2]),12+mid,26+mid,{h:st.rack});
+  const lid=()=>{prism(SHELL,13+up,16+up,{a:st.lid,f:.16});[[-1,33.5,13.5,20.5],[-33.5,1,-20.5,-13.5]].forEach(q=>face(rect(...q).map(p=>P(p[0],p[1],16+up)),null,tone(0,st.lid*.8),1.2));drill(16+up,st.lid)};
+  floor();
+  if(e>.5){rim();inside();tabs.slice().sort((m,n)=>far(0,n[1])-far(0,m[1])).forEach(tab);lid()}else{inside();rim();lid()}
+  /* everything above the lid, far to near */
+  const top=[],pd=(x0,poly)=>prism(poly,x0,x0+13,{x:true,a:st.pads,h:st.jaw,at:[0,0,pads]});
+  if(e<=.5)tabs.forEach(t=>top.push([far(t[0]+6.5,(t[1]+t[2])/2),()=>tab(t)]));
+  top.push([far(shift+6.5,-1),()=>pd(shift,PAD)],[far(-shift-6.5,1),()=>pd(-shift-13,PAD.map(p=>[-p[0],p[1]]).reverse())]);
+  if(st.obj>.02){const c=[];for(let i=0;i<30;i++){const a=i/30*2*Math.PI;c.push([8*Math.cos(a),8*Math.sin(a)])}top.push([far(0,0),()=>{const L3=c.map(p=>P(p[0],p[1],20)),U=c.map(p=>P(p[0],p[1],52)),lx=c.reduce((m,p,i)=>U[i][0]<U[m][0]?i:m,0),rx=c.reduce((m,p,i)=>U[i][0]>U[m][0]?i:m,0),col='rgba(143,214,168,'+st.obj+')',near=[];for(let i=lx;;i=(i+1)%30){near.push(L3[i]);if(i===rx)break}
+      face([U[lx],...near,U[rx]],'rgba(30,58,62,'+.96*st.obj+')',col);face(U,'rgba(30,58,62,'+.96*st.obj+')',col)}])}
+  top.sort((m,n)=>n[0]-m[0]).forEach(q=>q[1]());
+  if(st.e>.6){const a=(st.e-.6)/.4,right=Math.min(W-(narrow?74:120),ox+k*(narrow?56:78));w2.font='500 '+(narrow?14:17)+'px Inter,sans-serif';w2.textBaseline='middle';
+    [['Jaw pads',20+shift+4,28+pads],['Lid',41,14.5+up],['Racks',shift+10,8+mid],['Housing',41,6],['Servo',9,-22+drop]].forEach(([n,x,z])=>{const p=P(x,0,z);w2.strokeStyle='rgba(208,169,95,'+a*.8+')';w2.lineWidth=1.4;w2.beginPath();w2.moveTo(p[0]+6,p[1]);w2.lineTo(right-8,p[1]);w2.stroke();w2.fillStyle='rgba(245,240,228,'+a+')';w2.fillText(n,right,p[1])});
+    const g=P(-9,0,8+mid),left=Math.max(w2.measureText('Gear').width+2,ox-k*(narrow?50:78));w2.textAlign='right';w2.strokeStyle='rgba(208,169,95,'+a*.8+')';w2.beginPath();w2.moveTo(g[0]-6,g[1]);w2.lineTo(left+8,g[1]);w2.stroke();w2.fillText('Gear',left,g[1]);w2.textAlign='left'}
+}
+function pickF(n){fk=n%4;ft=0;$('#told').innerHTML='<h4>'+SAY[fk][0]+'</h4><p>'+SAY[fk][1]+'</p>';fb.forEach((q,i)=>{q.classList.toggle('on',i===fk);q.setAttribute('aria-pressed',i===fk);q.style.setProperty('--p',calm&&i===fk?1:0)});if(calm){Object.assign(st,WANT[fk]);st.open=fk===3?16:30;paint()}}
+fb.forEach((q,i)=>q.addEventListener('click',()=>pickF(i)));
+const fi=()=>{fh.innerHTML=fplay?PA:PL;fh.setAttribute('aria-label',fplay?'Pause the animation':'Play the animation')};fh.addEventListener('click',()=>{fplay=!fplay;fi()});fi();if(calm)fh.remove();
+wire.addEventListener('pointerdown',q=>{grab=[q.clientX,drag];wire.setPointerCapture(q.pointerId)});
+wire.addEventListener('pointermove',q=>{if(grab){drag=Math.max(-.75,Math.min(1.25,grab[1]+(q.clientX-grab[0])/260));paint()}});
+for(const q of['pointerup','pointercancel'])wire.addEventListener(q,()=>grab=null);
+let f0=0;
+function flow(n){if(!fon)return;const dt=Math.min(.05,(n-f0)/1000);f0=n;
+  if(fplay){ft+=dt;if(ft>FL[fk])pickF(fk+1);fb[fk].style.setProperty('--p',ft/FL[fk]);
+    const q=1-Math.exp(-dt*3.6),W2=WANT[fk];for(const v in W2)st[v]=mix(st[v],W2[v],q);
+    const o=fk===0?32:fk===3?(ft<1.1?36:ft<2.7?mix(36,16,soft((ft-1.1)/1.6)):ft<5?16:mix(16,36,soft((ft-5)/1.2))):20+16*Math.cos(ft*1.9);st.open=mix(st.open,o,1-Math.exp(-dt*9))}
+  paint();requestAnimationFrame(flow)}
+pickF(0);addEventListener('resize',paint);document.fonts&&document.fonts.ready.then(paint);paint();
+if(!calm)new IntersectionObserver(x=>{const on=x[x.length-1].isIntersecting;if(on&&!fon){fon=true;f0=performance.now();requestAnimationFrame(flow)}else if(!on)fon=false},{threshold:.2}).observe(wire);
+}
 }
 </script>
 </body>
