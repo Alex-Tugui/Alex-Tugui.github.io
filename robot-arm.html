@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>6DOF robot arm, Alex Tugui</title>
-<meta name="description" content="A 6DOF robot arm by Alex Tugui, modelled and simulated in Autodesk Fusion. In progress.">
+<title>5DOF robot arm, Alex Tugui</title>
+<meta name="description" content="A 5DOF robot arm by Alex Tugui, modelled and simulated in Autodesk Fusion. In progress.">
 <meta name="theme-color" content="#1c2a4a">
-<meta property="og:title" content="6DOF robot arm">
+<meta property="og:title" content="5DOF robot arm">
 <meta property="og:description" content="Modelled and simulated in Autodesk Fusion by Alex Tugui. In progress.">
 <meta property="og:url" content="https://alex-tugui.github.io/robot-arm.html">
 <meta property="og:image" content="https://alex-tugui.github.io/clips/arm.jpg">
@@ -51,30 +51,45 @@ h1 span{display:block;white-space:nowrap;animation:up .9s .1s cubic-bezier(.16,.
 h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.03em}
 .head p{color:var(--mute);font-size:clamp(17px,1.35vw,21px);max-width:44ch}
 
-/* the goal: one drawing that acts out each target */
-.goal{padding:clamp(48px,9vh,104px) var(--pad) clamp(40px,7vh,80px);scroll-margin-top:-5vh}
-#rig{display:block;width:100%;height:clamp(300px,54vh,620px);margin:clamp(6px,1.5vh,18px) 0 clamp(14px,2.6vh,28px)}
+/* the goal: a pinned full screen; the camera and the words change as you scroll */
+.goal{height:750vh;height:750svh;scroll-margin-top:calc(var(--top)*-1 + 1px)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#rig{position:absolute;right:0;top:0;width:64%;height:calc(100% - clamp(66px,10.5vh,104px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%);transition:opacity .6s}
+.s0 #rig{opacity:.5}
 #rig *{stroke-linecap:round;stroke-linejoin:round}
 .floor{stroke:rgba(180,189,210,.35);stroke-width:2}
 #base,#motor{fill:var(--card);stroke:var(--ivory);stroke-width:3;transition:opacity .5s,fill .5s,stroke .5s}
 .o{stroke:var(--ivory);transition:stroke .5s}.n{stroke:var(--card);transition:stroke .5s}
 #grip{fill:none;stroke:var(--ivory);stroke-width:6;transition:stroke .5s}
-#rig text{fill:var(--ivory);font:600 19px Inter,sans-serif;text-anchor:middle}
+#rig text{fill:var(--ivory);font:600 17px Inter,sans-serif;text-anchor:middle}
 #load path{fill:var(--gold);stroke:var(--gold);stroke-width:4}#load text{fill:#141d35;font-size:15px}
-#load,#dim,#note,#pins,.spin{opacity:0;transition:opacity .4s}
-.spin path,#dimP,#noteP{fill:none;stroke:var(--gold);stroke-width:3}
-#dimT{font:500 46px var(--serif)!important;fill:var(--gold)!important}
-#pins circle{fill:var(--navy);stroke:var(--gold);stroke-width:2.5}#pins .on circle{fill:var(--gold)}#pins .on text{fill:#141d35}
-#pins text{font-size:17px}
-.s0 #load,.s1 #pins,.s2 #dim,.s3 #note{opacity:1}
-.s3 .o,.s3 #grip{stroke:var(--gold)}.s3 .n{stroke:#5d5640}.s3 #motor{stroke:var(--gold);fill:#5d5640}.s3 #base{opacity:.28}
-.aims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,44px)}
-.aims button{display:flex;flex-direction:column;justify-content:flex-start;position:relative;padding:14px 0 6px;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;opacity:.6;transition:opacity .3s}
-.aims button:hover,.aims .on{opacity:1}
-.aims button::before,.aims i{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:rgba(245,240,228,.22)}
-.aims i{background:var(--gold);transform:scaleX(var(--p,0));transform-origin:0 50%}
-.aims strong{display:block;font:500 clamp(30px,3.3vw,62px)/1.05 var(--serif);letter-spacing:-.02em}
-.aims span{display:block;color:var(--mute);font-size:16px;line-height:1.4;margin-top:4px}
+#load,#dim,#pins,#turns path{opacity:0;transition:opacity .4s}
+#dimP,#turns path{fill:none;stroke:var(--gold);stroke-width:3.5}
+#dimT{font:500 50px var(--serif)!important;fill:var(--gold)!important}
+#pins circle{fill:var(--navy);stroke:var(--gold);stroke-width:2.5;transition:fill .3s}#pins .on circle{fill:var(--gold)}#pins .on text{fill:#141d35}
+.s1 #load,.s2 #pins,.s3 #dim{opacity:1}
+.s4 .o,.s4 #grip{stroke:var(--gold)}.s4 .n{stroke:#5d5640}.s4 #motor{stroke:var(--gold);fill:#5d5640}.s4 #base{opacity:.25}
+.say{position:absolute;left:var(--pad);top:var(--top);bottom:clamp(64px,11vh,110px);width:min(48vw,900px);display:flex;flex-direction:column;justify-content:center;visibility:hidden;transition:visibility 0s .35s;pointer-events:none}
+.say>*{opacity:0;transform:translateY(-34px);transition:opacity .3s,transform .35s}
+.say.on{visibility:visible;transition-delay:0s}.say.on>*{opacity:1;transform:none;transition:opacity .7s .2s,transform .9s .2s cubic-bezier(.16,.9,.24,1)}
+.say.on>*+*{transition-delay:.38s}
+.say.pre>*{transform:translateY(60px)}
+.say h2,.say h3:not(.five){padding-bottom:.17em}
+.say h2{font-size:clamp(84px,min(13vw,27vh),270px);line-height:.85;letter-spacing:-.04em}
+.say h3{margin:0;font:500 clamp(84px,min(12.4vw,27vh),270px)/.86 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.say h3 b{display:block;font-weight:inherit}.say h3 small{display:block;font-size:.4em;line-height:1;letter-spacing:-.025em;margin-bottom:.12em}
+.say h3.five{display:flex;align-items:center;gap:.14em}.say h3.five small{font-size:.32em;line-height:.98;margin:.1em 0 0}
+.say p{color:var(--mute);font-size:clamp(18px,1.6vw,27px);line-height:1.4;margin-top:clamp(8px,1.6vh,18px);max-width:26ch}
+#names{counter-reset:j;list-style:none;margin:clamp(12px,2.6vh,30px) 0 0;padding:0}
+#names li{display:flex;align-items:baseline;gap:.9em;opacity:.38;transition:opacity .35s}
+#names strong{flex:none;font:500 clamp(27px,min(2.6vw,5.2vh),50px)/1.24 var(--serif);transition:color .35s}
+#names strong::before{counter-increment:j;content:counter(j);display:inline-block;width:1.15em}
+#names span{opacity:0;font-size:clamp(15px,1.15vw,19px);line-height:1.35;transition:opacity .35s}
+#names .on,#names .on span{opacity:1}#names .on strong{color:var(--gold)}
+.ticks{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(14px,2.8vh,30px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,24px)}
+.ticks button{position:relative;min-height:44px;padding:0;text-align:left;background:none;border:0;border-bottom:2px solid rgba(245,240,228,.22);color:var(--mute);font:500 15px Inter,sans-serif;cursor:pointer;transition:color .3s}
+.ticks .on,.ticks button:hover{color:var(--ivory)}
+.ticks i{position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:0 50%}
 
 /* the plan: a tree read left to right */
 .plan{background:var(--card);padding:clamp(56px,10vh,116px) var(--pad)}
@@ -91,7 +106,7 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.
 .tree .root{background:var(--gold);color:#141d35}
 .tree .next{border-style:dashed;background:none}
 .tree span{padding-left:14px;color:var(--mute);font-size:clamp(16px,1.15vw,20px);line-height:1.45}
-.tree span strong{display:block;color:var(--ivory);font-weight:600}
+.tree span strong{color:var(--ivory);font-weight:600;margin-right:.7em}
 .ready .tree ul::before,.ready .tree li::before,.ready .tree li::after{transform:scale(0,1);transform-origin:0 50%}
 .ready .tree li::after{transform:scale(1,0);transform-origin:50% 0}
 .ready.go .tree ul::before,.ready.go .tree li::before,.ready.go .tree li::after{transform:none;transition:transform .5s var(--ease)}
@@ -107,13 +122,18 @@ nav a{padding:0 9px;font-size:14px;background-position:9px 32px}nav .go,nav .go:
 .land video{width:100%;height:auto;aspect-ratio:1.05;top:calc(var(--top) + 2vh);object-position:50% 50%;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}
 h1{font-size:clamp(66px,21vw,190px)}
 .meta{padding-right:60px}
-#rig{height:auto;aspect-ratio:1.47}#rig text{font-size:26px}#pins text{font-size:24px}#load text{font-size:17px}#dimT{font-size:60px!important}
-.aims{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+#rig{width:100%;top:auto;bottom:70px;height:54%;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
+.say{width:auto;right:var(--pad);top:calc(var(--top) + 8px);bottom:auto;height:36%;justify-content:flex-start}
+.say h2,.say h3{font-size:clamp(76px,min(23vw,15vh),190px)}
+.say h3.five{font-size:clamp(66px,min(19vw,11.5vh),160px)}
+.say p{margin-top:6px;max-width:32ch}
+.s0 .say{justify-content:center}
+#names{display:grid;margin-top:14px}#names li{grid-area:1/1;display:block;opacity:0}#names strong{font-size:clamp(32px,8.6vw,60px);line-height:1.1}#names span{display:block;font-size:17px;margin-top:4px}
 .tree{--g:16px}.tree li{display:block}
 .tree ul{padding-left:0;margin-left:16px}.tree ul::before{display:none}
 .tree ul>li{padding:9px 0 9px 20px}.tree ul>li::before{top:30px;width:20px}
 .tree ul>li::after,.tree ul>li:first-child::after{top:0}.tree ul>li:last-child::after{bottom:auto;height:30px}
-.tree b{display:inline-block}.tree .next+span{display:inline}.tree span{display:block;padding-left:8px}
+.tree b{display:inline-block}.tree span strong{display:block}.tree span{display:block;padding-left:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -131,57 +151,81 @@ h1{font-size:clamp(66px,21vw,190px)}
   <section class="land">
     <video id="loop" muted loop playsinline autoplay preload="auto" poster="clips/arm.jpg" src="clips/arm.mp4" aria-label="The robot arm model swinging through its range of motion in Fusion"></video>
     <div>
-      <h1 aria-label="6DOF robot arm"><span>6DOF</span><span>robot arm</span></h1>
+      <h1 aria-label="5DOF robot arm"><span>5DOF</span><span>robot arm</span></h1>
       <p class="meta"><em>In progress</em> Simulation model, made in Autodesk Fusion</p>
     </div>
     <button class="hold" id="hold" type="button"></button>
   </section>
 
-  <section class="goal" id="goal" aria-labelledby="goalT">
-    <div class="head"><h2 id="goalT">The goal</h2><p>Four targets for the finished arm.</p></div>
-    <svg id="rig" viewBox="50 80 870 470" role="img" aria-label="Animated drawing of the arm showing the selected target">
-      <line class="floor" x1="0" x2="1000" y1="513" y2="513"/>
-      <g id="base"><rect x="185" y="463" width="170" height="50" rx="12"/><path d="M222 463V418a48 48 0 0 1 96 0v45z"/></g>
-      <g id="yaw" class="spin"><path d="M196 478a74 15 0 0 0 148 0"/><path d="M334 488l10-11 9 12"/></g>
-      <g id="arm">
-        <rect id="motor" x="-23" y="-23" width="46" height="46" rx="6"/>
-        <line class="o" id="b2" stroke-width="40"/><line class="n" id="b2n" stroke-width="34"/>
-        <line class="o" id="b1" stroke-width="56"/><line class="n" id="b1n" stroke-width="50"/>
-        <line class="o" id="b3" stroke-width="26"/><line class="n" id="b3n" stroke-width="20"/>
-        <path id="grip"/>
-      </g>
-      <g id="load"><path d="M-9 0v-9h18v9M-22 0h44l8 46h-60z"/><text y="29">0.5 kg</text></g>
-      <g id="dim"><path id="dimP"/><text id="dimT"></text></g>
-      <g id="note"><path id="noteP"/><text id="noteM" text-anchor="start">Motors included</text><text x="270" y="540">Base not counted</text></g>
-      <g id="pins"></g>
-    </svg>
-    <div class="aims" role="group" aria-label="Choose a target">
-      <button type="button"><i></i><strong>0.5 kg</strong><span>Lift it and move it</span></button>
-      <button type="button"><i></i><strong>6</strong><span>Degrees of freedom</span></button>
-      <button type="button"><i></i><strong>500 mm</strong><span>Total reach</span></button>
-      <button type="button"><i></i><strong>Under 2.5 kg</strong><span>With motors, without the base</span></button>
+  <!-- THE GOAL: one pinned screen; scrolling moves through the scenes -->
+  <section class="goal" id="goal" aria-label="The goal">
+    <div class="stage s0" id="stage">
+      <svg id="rig" role="img" aria-label="Animated drawing of the arm acting out each target">
+        <line class="floor" x1="-2000" x2="3000" y1="513" y2="513"/>
+        <g id="base"><rect x="185" y="463" width="170" height="50" rx="12"/><path d="M222 463V418a48 48 0 0 1 96 0v45z"/></g>
+        <g id="arm">
+          <rect id="motor" x="-23" y="-23" width="46" height="46" rx="6"/>
+          <line class="o" id="b2" stroke-width="40"/><line class="n" id="b2n" stroke-width="34"/>
+          <line class="o" id="b1" stroke-width="56"/><line class="n" id="b1n" stroke-width="50"/>
+          <line class="o" id="b3" stroke-width="26"/><line class="n" id="b3n" stroke-width="20"/>
+          <path id="grip"/>
+        </g>
+        <g id="load"><path d="M-9 0v-9h18v9M-22 0h44l8 46h-60z"/><text y="29">0.5 kg</text></g>
+        <g id="dim"><path id="dimP"/><text id="dimT"></text></g>
+        <g id="turns">
+          <path d="M168 470a102 22 0 0 0 204 0M360 480l12-12 9 15M180 480l-12-12-9 15"/>
+          <path d="M30-46A55 55 0 0 1 30 46M27-60L30-46 45-49M27 60L30 46 45 49"/>
+          <path d="M-7-38A15 38 0 0 1-7 38M-10-52L-7-38 7-42M-10 52L-7 38 7 42"/>
+        </g>
+        <g id="pins"></g>
+      </svg>
+      <div class="say on"><h2>The goal</h2><p>What the finished arm has to do.</p></div>
+      <div class="say"><h3><small>Lift</small><b>0.5 kg</b></h3><p>Pick it up, move it and put it down.</p></div>
+      <div class="say"><h3 class="five"><b>5</b><small>degrees of<br>freedom</small></h3>
+        <ol id="names">
+          <li><strong>Base rotation</strong><span>Turns the whole arm left and right.</span></li>
+          <li><strong>Shoulder</strong><span>Raises and lowers the whole arm.</span></li>
+          <li><strong>Elbow</strong><span>Bends the arm in the middle.</span></li>
+          <li><strong>Forearm</strong><span>Rolls, so the wrist can face any side.</span></li>
+          <li><strong>Wrist</strong><span>Tilts the gripper up and down.</span></li>
+        </ol></div>
+      <div class="say"><h3><small>Reach</small><b>500 mm</b></h3><p>From the shoulder to the tip of the gripper.</p></div>
+      <div class="say"><h3><small>Weigh under</small><b>2.5 kg</b></h3><p>With every motor on the arm. The base isn't counted.</p></div>
+      <div class="ticks" role="group" aria-label="Jump to a target"><button type="button">Lift<i></i></button><button type="button">Move<i></i></button><button type="button">Reach<i></i></button><button type="button">Weigh<i></i></button></div>
     </div>
   </section>
 
   <!-- THE PLAN: each <li> is one box in the tree -->
   <section class="plan" id="plan" aria-labelledby="planT">
-    <div class="head"><h2 id="planT">The plan</h2><p>From my planning board. The numbers are rough and will change as I build.</p></div>
+    <div class="head"><h2 id="planT">The plan</h2><p>This started as me messing around in Fusion. Now I want to build it for real, so I did the maths and wrote a simulator first. This is the current plan, and it will change as I test it.</p></div>
     <ul class="tree"><li><b class="root">Robot arm</b><ul>
+      <li><b>Calculations</b><ul>
+        <li><span><strong>Torque and inertia</strong>Worked out by hand for the main joints</span></li>
+        <li><span><strong>Torque simulator</strong>My Python tool, with sliders for weight and distance</span></li>
+      </ul></li>
       <li><b>Mechanical</b><ul>
-        <li><b>Motion</b><ul>
-          <li><span><strong>Joints 1 and 2</strong>NEMA 17 with a 1:23 cycloidal gearbox</span></li>
-          <li><span><strong>Joint 3</strong>NEMA 17 with a 1:15 planetary and belt</span></li>
-          <li><span><strong>Joint 4</strong>Direct drive or a small planetary</span></li>
-          <li><span><strong>Wrist</strong>Two small motors with a differential</span></li>
-        </ul></li>
         <li><b>Structure</b><ul>
-          <li><span><strong>Arm 1</strong>About 250 g</span></li>
-          <li><span><strong>Arm 2</strong>About 150 g</span></li>
-          <li><span><strong>Bearings, screws and bolts</strong>About 150 g</span></li>
+          <li><span><strong>PETG</strong>3D printed arm sections and supports</span></li>
+          <li><span><strong>ABS</strong>3D printed gears and moving parts</span></li>
+        </ul></li>
+        <li><b>Motion</b><ul>
+          <li><span><strong>Joints 1, 2 and 3</strong>Cycloidal reducers</span></li>
+          <li><span><strong>Joint 4, forearm</strong>Planetary reducer</span></li>
+          <li><span><strong>Joint 5, wrist</strong>Planetary reducer</span></li>
         </ul></li>
       </ul></li>
-      <li><b class="next">Electronics</b><span>Still to plan</span></li>
-      <li><b class="next">Software</b><span>Still to plan</span></li>
+      <li><b>Electronics</b><ul>
+        <li><span><strong>Motors</strong>NEMA 17 steppers</span></li>
+        <li><span><strong>Motor drivers</strong>One for each motor</span></li>
+        <li><span><strong>Magnetic encoders</strong>Measure the real angle of each joint</span></li>
+        <li><span><strong>Controller</strong>STM32 microcontroller</span></li>
+        <li><span><strong>Other sensors</strong>Still choosing</span></li>
+      </ul></li>
+      <li><b class="next">Software, up next</b><ul>
+        <li><span><strong>Motor control</strong>Move each joint smoothly and correct it using the encoders</span></li>
+        <li><span><strong>Inverse kinematics</strong>Turn a point in space into five joint angles</span></li>
+        <li><span><strong>Motion planning</strong>Pick up a part, move it and put it down</span></li>
+      </ul></li>
     </ul></li></ul>
   </section>
 </main>
@@ -199,52 +243,64 @@ mark();
 const down=()=>h.classList.toggle('down',scrollY>30);addEventListener('scroll',down,{passive:true});down();
 
 /* ---------- The goal: a side view of the arm, drawn from its joint angles ---------- */
-const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg',rig=$('#rig'),aims=[...document.querySelectorAll('.aims button')];
+const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg',rig=$('#rig'),goal=$('#goal'),stage=$('#stage');
+const says=[...document.querySelectorAll('.say')],names=[...document.querySelectorAll('#names li')],ticks=[...document.querySelectorAll('.ticks button')],turns=[...document.querySelectorAll('#turns path')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
-const L=[240,190,70],S=1.02,X0=270,Y0=400,D=Math.PI/180,LAST=[6.4,7.2,5.2,5.2]; /* link lengths add up to 500 mm */
-const pins=[1,2,3,4,5,6].map(n=>{const g=document.createElementNS(NS,'g');g.innerHTML='<circle r="16"/><text dy=".35em">'+n+'</text>';$('#pins').append(g);return g});
-const fit=()=>{rig.setAttribute('viewBox',small.matches?'140 74 700 476':'50 80 870 470');pins.forEach(g=>g.firstChild.setAttribute('r',small.matches?21:16))};
-small.addEventListener('change',fit);fit();
+const L=[240,190,70],S=1.02,X0=270,Y0=400,D=Math.PI/180; /* link lengths add up to 500 mm */
+const LEN=[.7,1.1,2.6,1.05,1.05],TOP=LEN.map((_,i)=>LEN.slice(0,i).reduce((a,b)=>a+b,0)); /* scene lengths, in screens of scrolling */
+const pins=[1,2,3,4,5].map(n=>{const g=document.createElementNS(NS,'g');g.innerHTML='<circle r="16"/><text dy=".35em">'+n+'</text>';$('#pins').append(g);return g});
 const reachTo=(x,y)=>{y+=L[2];const d=Math.hypot(x,y),a=Math.atan2(y,x)+Math.acos((L[0]**2+d*d-L[1]**2)/(2*L[0]*d));return[a,a-Math.PI+Math.acos((L[0]**2+L[1]**2-d*d)/(2*L[0]*L[1])),-Math.PI/2]};
-const mix=(a,b,t)=>a+(b-a)*t,soft=t=>t<0?0:t>1?1:t*t*(3-2*t);
-function target(k,t){
-  if(k===0){ /* down at the far spot, up, across, down at the near spot, and back */
-    const u=(t%6.4)/6.4*2,v=u<1?u:2-u,x=mix(345,205,soft((v-.25)/.5)),y=mix(-60,150,soft(v/.38)*soft((1-v)/.38));
-    return{a:reachTo(x,y)}}
-  const rest=[68*D,2*D,-38*D];
-  if(k===1){const j=Math.floor(t/1.2)%6,w=Math.sin((t%1.2)/1.2*2*Math.PI),a=rest.slice(),o={a,j,yaw:0,roll:0};
-    if(j===0)o.yaw=w*.75;if(j===1)a.forEach((_,i)=>a[i]+=w*13*D);if(j===2){a[1]+=w*20*D;a[2]+=w*20*D}if(j===3||j===5)o.roll=w*1.4;if(j===4)a[2]+=w*38*D;return o}
-  return{a:k===2?[0,0,0]:rest};
+const mix=(a,b,t)=>a+(b-a)*t,soft=t=>t<0?0:t>1?1:t*t*(3-2*t),REST=[68*D,2*D,-38*D];
+let k=-1,j=0,t=0,seen=false;
+function target(){
+  if(k===1){ /* down at the far spot, up, across, down at the near spot, and back */
+    const u=calm?.5:(t%6.4)/6.4*2,v=u<1?u:2-u;
+    return{a:reachTo(mix(345,205,soft((v-.25)/.5)),mix(-60,150,soft(v/.38)*soft((1-v)/.38)))}}
+  if(k===2){const w=calm?0:Math.sin(t*2.4),a=REST.slice(),o={a};
+    if(j===0)o.yaw=w*.8;if(j===1)a.forEach((_,i)=>a[i]+=w*14*D);if(j===2){a[1]+=w*22*D;a[2]+=w*22*D}if(j===3)o.roll=w*1.6;if(j===4)a[2]+=w*42*D;return o}
+  return{a:k===3?[0,0,0]:REST};
 }
-const now={a:[68*D,2*D,-38*D],yaw:0,roll:0};let k=-1,t=0,seen=false,auto=!calm;
+const now={a:REST.slice(),yaw:0,roll:0,cam:[400,300,760]};
 const ln=(id,p,q)=>{for(const n of[id,id+'n']){const e=$('#'+n);e.setAttribute('x1',p[0]);e.setAttribute('y1',p[1]);e.setAttribute('x2',q[0]);e.setAttribute('y2',q[1])}};
 function pose(dt){
-  const g=target(k,calm?(k===0?1.6:0):t),q=calm?1:1-Math.exp(-dt*7);
+  const g=target(),q=calm?1:1-Math.exp(-dt*7),z=calm?1:1-Math.exp(-dt*3.2);
   now.a=now.a.map((v,i)=>mix(v,g.a[i],q));now.yaw=mix(now.yaw,g.yaw||0,q);now.roll=mix(now.roll,g.roll||0,q);
-  const c=Math.cos(now.yaw),P=[[0,0]];L.forEach((l,i)=>P.push([P[i][0]+l*Math.cos(now.a[i]),P[i][1]+l*Math.sin(now.a[i])]));
-  const at=p=>[X0+p[0]*S*c,Y0-p[1]*S],[A,B,C,E]=P.map(at),u=[Math.cos(now.a[1]),Math.sin(now.a[1])],M=at([P[1][0]-58*u[0],P[1][1]-58*u[1]]);
-  ln('b1',A,B);ln('b2',B,C);const end=at([P[3][0]-26*Math.cos(now.a[2]),P[3][1]-26*Math.sin(now.a[2])]);ln('b3',C,end);
+  const c=Math.cos(now.yaw),u=[Math.cos(now.a[1]),Math.sin(now.a[1])],r=now.a[2]-now.a[1],side=Math.sin(r)*Math.cos(now.roll);
+  const v=[Math.cos(r)*u[0]-side*u[1],Math.cos(r)*u[1]+side*u[0]]; /* the wrist swings around the forearm when it rolls */
+  const P1=[L[0]*Math.cos(now.a[0]),L[0]*Math.sin(now.a[0])],P2=[P1[0]+L[1]*u[0],P1[1]+L[1]*u[1]],P3=[P2[0]+L[2]*v[0],P2[1]+L[2]*v[1]];
+  const at=p=>[X0+p[0]*S*c,Y0-p[1]*S],A=at([0,0]),B=at(P1),C=at(P2),E=at(P3),M=at([P1[0]-58*u[0],P1[1]-58*u[1]]);
+  ln('b1',A,B);ln('b2',B,C);ln('b3',C,at([P3[0]-26*v[0],P3[1]-26*v[1]]));
   $('#motor').setAttribute('transform','translate('+M+') rotate('+(-now.a[1]/D)+') scale('+Math.max(.35,c)+' 1)');
-  const v=[Math.cos(now.a[2]),Math.sin(now.a[2])],h=15*Math.cos(now.roll),pt=(f,s)=>at([P[3][0]+f*v[0]-s*v[1],P[3][1]+f*v[1]+s*v[0]]).join(' ');
+  const m=Math.hypot(...v)||1,w=[v[0]/m,v[1]/m],h=15*(.3+.7*Math.abs(Math.cos(now.roll))),pt=(f,s)=>at([P3[0]+f*v[0]-s*w[1],P3[1]+f*v[1]+s*w[0]]).join(' ');
   $('#grip').setAttribute('d','M'+pt(0,h)+'L'+pt(-20,h)+'L'+pt(-20,-h)+'L'+pt(0,-h));
   $('#load').setAttribute('transform','translate('+E+')');
-  const ya=Y0-92,mm=Math.round(Math.hypot(P[3][0],P[3][1]));
+  const ya=Y0-92;
   $('#dimP').setAttribute('d','M'+X0+' '+(Y0-44)+'V'+(ya-14)+'M'+E[0]+' '+(E[1]-34)+'V'+(ya-14)+'M'+X0+' '+ya+'H'+E[0]+'M'+(X0+12)+' '+(ya-8)+'L'+X0+' '+ya+'l12 8M'+(E[0]-12)+' '+(ya-8)+'L'+E[0]+' '+ya+'l-12 8');
-  const T=$('#dimT');T.setAttribute('x',(X0+E[0])/2);T.setAttribute('y',ya-22);T.textContent=mm+' mm';
-  $('#noteP').setAttribute('d','M'+M[0]+' '+(M[1]-34)+'v-24');const N=$('#noteM');N.style.textAnchor='start';N.setAttribute('x',M[0]-22);N.setAttribute('y',M[1]-70);
-  const mid=[(B[0]+C[0])/2,(B[1]+C[1])/2];
-  [[X0,484],A,B,mid,C,E].forEach((p,i)=>{pins[i].setAttribute('transform','translate('+(i===5?[p[0]+30*v[0]*c,p[1]-30*v[1]]:p)+')');pins[i].classList.toggle('on',k===1&&(calm||g.j===i))});
-  $('#yaw').style.opacity=k===1&&g.j===0?1:0;
+  const T=$('#dimT');T.setAttribute('x',(X0+E[0])/2);T.setAttribute('y',ya-24);T.textContent=Math.round(Math.hypot(...P3))+' mm';
+  const mid=[(B[0]+C[0])/2,(B[1]+C[1])/2],J=[[X0,488],A,B,mid,C];
+  J.forEach((p,i)=>{pins[i].setAttribute('transform','translate('+p+')');pins[i].classList.toggle('on',i===j)});
+  const show=k!==2?-1:j===0?0:j===3?2:1;turns.forEach((e,i)=>e.style.opacity=i===show?1:0);
+  if(show===1){const d=j===1?now.a[0]:j===2?now.a[1]:Math.atan2(v[1],v[0]);turns[1].setAttribute('transform','translate('+J[j]+') rotate('+(-d/D)+') scale('+(j===4?.8:1.15)+')')}
+  if(show===2)turns[2].setAttribute('transform','translate('+[mix(B[0],C[0],.74),mix(B[1],C[1],.74)]+') rotate('+(-now.a[1]/D)+')');
+  /* camera: centre x, centre y, width */
+  const s=small.matches,f=J[j],cam=k===0?[s?380:400,300,s?700:820]:k===1?[s?400:395,322,s?640:690]:k===2?(j<2?[395,325,s?640:690]:[mix(395,f[0],.5),mix(320,f[1],.5),s?480:530]):k===3?[s?480:478,370,s?700:760]:[s?385:380,325,s?640:680];
+  now.cam=now.cam.map((v,i)=>mix(v,cam[i],z));
+  const W=rig.clientWidth||1,H=rig.clientHeight||1,cw=Math.max(now.cam[2],(s?400:560)*W/H*(k===2&&j>1?.72:1)),ch=cw*H/W;
+  rig.setAttribute('viewBox',[now.cam[0]-cw/2,now.cam[1]-ch/2,cw,ch].map(n=>n.toFixed(1)).join(' '));
 }
-function pick(n){k=(n+4)%4;t=0;rig.setAttribute('class','s'+k);aims.forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k);b.style.setProperty('--p',i===k&&!auto?1:0)});if(calm)pose(0)}
-aims.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;pick(i)})); /* a click stays on that target */
+function read(){ /* scroll position decides the scene and the joint */
+  const y=Math.max(0,-goal.getBoundingClientRect().top/stage.offsetHeight);let n=4;while(n&&y<TOP[n])n--;
+  const f=Math.min(1,(y-TOP[n])/LEN[n]);
+  if(n!==k){k=n;t=0;stage.className='stage s'+n;says.forEach((e,i)=>{e.classList.toggle('on',i===n);e.classList.toggle('pre',i>n)})}
+  const nj=n===2?Math.min(4,Math.floor(f*5)):0;if(nj!==j||!names[j].classList.contains('on')){j=nj;t=0;names.forEach((e,i)=>e.classList.toggle('on',i===j))}
+  ticks.forEach((b,i)=>{b.classList.toggle('on',i===n-1);b.style.setProperty('--p',i<n-1?1:i===n-1?f:0)});
+  if(calm)pose(0);
+}
+ticks.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:goal.getBoundingClientRect().top+scrollY+(TOP[i+1]+.03)*stage.offsetHeight})));
+addEventListener('scroll',read,{passive:true});addEventListener('resize',()=>{read();pose(0)});read();pose(1);
 let was=0;
-function tick(n){
-  if(!seen)return;const dt=Math.min(.05,(n-was)/1000);was=n;t+=dt;
-  if(auto){if(t>=LAST[k])pick(k+1);aims[k].style.setProperty('--p',Math.min(1,t/LAST[k]))}
-  pose(dt);requestAnimationFrame(tick)}
-pick(0);pose(1);
-if(!calm)new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!seen){seen=true;was=performance.now();requestAnimationFrame(tick)}else if(!on)seen=false},{threshold:.15}).observe(rig);
+function tick(n){if(!seen)return;const dt=Math.min(.05,(n-was)/1000);was=n;t+=dt;pose(dt);requestAnimationFrame(tick)}
+if(!calm)new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!seen){seen=true;was=performance.now();requestAnimationFrame(tick)}else if(!on)seen=false}).observe(stage);
 /* ---------- The plan: the branches draw themselves in ---------- */
 const plan=$('#plan');if(!calm){plan.classList.add('ready');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){plan.classList.add('go');o.disconnect()}},{threshold:.2}).observe(plan)}
 }
