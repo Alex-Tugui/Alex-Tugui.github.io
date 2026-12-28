@@ -128,6 +128,13 @@ h2{font:500 clamp(46px,min(6.4vw,11vh),120px)/.95 var(--serif);letter-spacing:-.
 .term b{display:block;font-weight:500;font-style:italic;white-space:nowrap}.lead b,.plus b,.up{font-style:normal}
 .term sub,.term sup{font-size:.6em;line-height:0;font-style:normal}.term sub+sup{margin-left:.05em}
 .term small{display:block;font:500 14px/1.3 Inter,sans-serif;color:var(--mute);margin-top:5px;text-align:center}
+.how .lead-in{font-size:clamp(17px,1.35vw,22px);max-width:62ch;margin-bottom:clamp(24px,4vh,40px)}
+.how .aside{max-width:70ch;margin-top:16px;color:var(--mute);font-size:16px}.how .aside strong{color:var(--ivory);font-weight:600}
+.how .aside+.eq{margin-top:clamp(24px,4vh,36px)}
+.todo{margin-top:clamp(28px,5vh,48px)}
+.todo ul{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:16px 0 0;padding:0}
+.todo li{padding:8px 15px;border:1px dashed rgba(208,169,95,.65);border-radius:99px;font-size:16px;line-height:1.3}
+.todo em{font-style:normal;color:var(--gold);margin-left:5px}
 .how figcaption{margin-top:clamp(24px,4vh,40px);padding-top:16px;border-top:1px solid rgba(245,240,228,.18);color:var(--mute);font-size:16px}.how figcaption strong{color:var(--ivory);font-weight:600}
 
 /* the plan: a tree read left to right */
@@ -240,7 +247,7 @@ h1{font-size:clamp(66px,21vw,190px)}
         <g id="pins"></g>
       </svg>
       <div class="say on"><h2>The goal</h2><p>What the finished arm has to do.</p></div>
-      <div class="say"><h3><small>Lift</small> <b>0.5 kg</b></h3><p>Pick it up, move it and put it down.</p></div>
+      <div class="say"><h3><small>Lift</small> <b>0.5 kg</b></h3><p>Pick up the load, move it and put it down.</p></div>
       <div class="say"><h3 class="five"><b>6</b> <small>degrees of <br>freedom</small></h3>
         <ol id="names">
           <li><button type="button">Base rotation</button><span>Turns the whole arm left and right.</span></li>
@@ -294,12 +301,15 @@ h1{font-size:clamp(66px,21vw,190px)}
         <div><h3>Inertia resists moving</h3><p>Speeding the arm up takes extra torque: inertia times acceleration. Distance is squared here, so weight at the wrist costs the most.</p></div>
       </div>
       <figure>
+        <p class="lead-in">I made these as a first-pass sizing calculation, to help me choose motors. They treat each part as a single point of mass, with the arm straight out.</p>
         <h3>Holding torque</h3>
         <div class="eq"><span class="term lead"><b>τ<sub>shoulder</sub> =</b></span><span class="term lead"><b>9.8 (</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub></b><small>motor 3</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>2</sub>r<sub>2</sub></b><small>arm 1</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>3</sub>r<sub>3</sub></b><small>motor 4</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>4</sub>r<sub>4</sub></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>5</sub> + load) r<sub>5</sub> <span class="up">)</span></b><small>wrist motors + load</small></span></div>
         <div class="eq"><span class="term lead"><b>τ<sub>elbow</sub> =</b></span><span class="term lead"><b>9.8 (</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>2</sub> + load) r<sub>2</sub> <span class="up">)</span></b><small>wrist motors + load</small></span></div>
         <h3>Inertia</h3>
         <div class="eq"><span class="term lead"><b>I<sub>base</sub> = I<sub>shoulder</sub> =</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub><sup>2</sup></b><small>motor 3</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>2</sub>r<sub>2</sub><sup>2</sup></b><small>arm 1</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>3</sub>r<sub>3</sub><sup>2</sup></b><small>motor 4</small></span><span class="term plus"><b>+</b></span><span class="term"><b>m<sub>4</sub>r<sub>4</sub><sup>2</sup></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>5</sub> + load) r<sub>5</sub><sup>2</sup></b><small>wrist motors + load</small></span></div>
+        <p class="aside"><strong>Same inertia, different axis.</strong> The base turns around a vertical axis and the shoulder around a horizontal one. The shoulder sits right on top of the base's centre, so with the arm straight out every part is the same distance from both. Raise the arm and the base's inertia drops.</p>
         <div class="eq"><span class="term lead"><b>I<sub>elbow</sub> =</b></span><span class="term"><b>m<sub>1</sub>r<sub>1</sub><sup>2</sup></b><small>arm 2</small></span><span class="term plus"><b>+</b></span><span class="term"><b>(m<sub>2</sub> + load) r<sub>2</sub><sup>2</sup></b><small>wrist motors + load</small></span></div>
+        <div class="todo"><h3>Not included yet</h3><ul><li>Full dynamics <em>still to learn</em></li><li>Friction</li><li>Gearbox efficiency</li><li>Work and energy</li><li>Motor torque at speed</li></ul></div>
         <figcaption>Equations derived by hand by <strong>Alex Tugui</strong>. m is mass, and r is the distance from the joint.</figcaption>
       </figure>
     </div>
